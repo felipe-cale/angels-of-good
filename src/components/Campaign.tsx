@@ -1,11 +1,9 @@
-/* eslint-disable @next/next/no-location-assign-relative-destination */
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import {
   ArrowRight,
-  Globe,
   Share2,
   Gift,
   Menu,
@@ -25,6 +23,7 @@ import InstagramIcon from './InstagramIcon';
 import ChristmasSnowfall from './ChristmasSnowfall';
 import RioPostcardMap from './RioPostcardMap';
 import PixQrCode from './PixQrCode';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const INSTAGRAM_URL =
   'https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/';
@@ -215,29 +214,7 @@ export default function Campaign({
             <InstagramIcon />
           </a>
 
-          <label className="language">
-            <Globe size={16} aria-hidden="true" />
-            <span className="sr">{t.lang}</span>
-            <select
-              aria-label={t.lang}
-              value={locale}
-              onChange={(e) => {
-                document.cookie =
-                  'locale=' +
-                  encodeURIComponent(e.target.value) +
-                  '; path=/; max-age=31536000; SameSite=Lax';
-                sessionStorage.setItem(
-                  'donationAmount',
-                  (document.getElementById('amount') as HTMLInputElement).value
-                );
-                location.href = '/' + e.target.value + location.hash;
-              }}
-            >
-              <option value="en">EN</option>
-              <option value="pt-BR">PT</option>
-              <option value="es">ES</option>
-            </select>
-          </label>
+          <LanguageSwitcher locale={locale} label={t.lang} />
 
           <button
             ref={menuToggleRef}

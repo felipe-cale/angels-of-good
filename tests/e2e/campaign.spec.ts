@@ -10,12 +10,14 @@ test('defaults to English and blocks checkout', async ({ page }) => {
 test('language preference and amount survive navigation', async ({ page }) => {
   await page.goto('/en');
   await page.locator('#amount').fill('75');
-  await page.getByLabel('Language').selectOption('pt-BR');
+  await page.getByRole('button', { name: 'Language' }).click();
+  await page.getByRole('option', { name: /Português/i }).click();
   await expect(page).toHaveURL(/pt-BR/);
   await expect(page.locator('#amount')).toHaveValue('75');
   await page.goto('/');
   await expect(page).toHaveURL(/pt-BR/);
-  await page.getByLabel('Idioma').selectOption('es');
+  await page.getByRole('button', { name: 'Idioma' }).click();
+  await page.getByRole('option', { name: /Español/i }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Navidad');
 });
 
@@ -30,7 +32,8 @@ test('brand assets and Instagram links are available', async ({ page, request })
 test('localized artwork and mobile section navigation', async ({ page }) => {
   await page.goto('/en');
   await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-en/);
-  await page.getByLabel('Language').selectOption('pt-BR');
+  await page.getByRole('button', { name: 'Language' }).click();
+  await page.getByRole('option', { name: /Português/i }).click();
   await expect(page).toHaveURL(/pt-BR/);
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-pt/);
@@ -40,7 +43,8 @@ test('localized artwork and mobile section navigation', async ({ page }) => {
     await page.locator('#mobile-navigation a[href="#moments"]').click();
     await expect(page.locator('#mobile-navigation')).toBeHidden();
   }
-  await page.getByLabel('Idioma').selectOption('es');
+  await page.getByRole('button', { name: 'Idioma' }).click();
+  await page.getByRole('option', { name: /Español/i }).click();
   await expect(page).toHaveURL(/\/es/);
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-en/);
