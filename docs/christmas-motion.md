@@ -11,3 +11,5 @@ A localized pause/resume button stops the nonessential loop. IntersectionObserve
 ## Verification
 
 Three unit tests and twelve Playwright tests passed locally, including the absence of a repeated hero logo, pause/resume, offscreen pause, reduced motion, localized artwork, mobile navigation and donation configuration gates. Desktop and mobile captures showed no horizontal page overflow. The production build, lint and type checks are recorded with the deployment.
+
+Production checks verified zero repeated logo images in the hero, no horizontal overflow, actual changing SVG transform matrices during animation, working pause and the static reduced-motion state on both desktop and mobile. Updated screenshots were recaptured from the public deployment. The detector returned documentation advisories for palette/type/radius tokens; it did not certify visual quality.
