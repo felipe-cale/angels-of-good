@@ -218,3 +218,5 @@ The latest direction centers children and child–volunteer interaction, with wa
 ## Latest approved opening treatment
 
 The care-first content and image selection are retained. The header and hero return to evergreen (#0d4140), with white headline, gold campaign title and pale green supporting text. Decorative falling snow replaces the hanging ornaments. There is no visible motion control, by explicit user direction. The snow stays behind content, is noninteractive and hidden from accessibility APIs, and becomes static with reduced motion. Keep the single localized logo in the header.
+
+The institutional section will present an archive photograph specifically identified by the requester as including Danuza, followed by a single volunteer group photo in the same section. The supplied Instagram screenshot is a reference only and must not be published. Children and care remain the opening and gallery focus. On mobile the institutional copy comes before the portrait and then the group image; on desktop the portrait sits beside the copy and the group photo spans the next row.
