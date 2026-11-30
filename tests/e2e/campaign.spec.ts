@@ -68,7 +68,7 @@ test('snowfall has no control, stops offscreen and respects reduced motion', asy
   await expect(flake).toHaveCSS('animation-name', 'none');
 });
 
-test('pt-BR prioritizes Pix QR/Copy-Paste alongside Crypto tabs while en/es stay crypto-only', async ({
+test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es stay crypto-only', async ({
   page,
 }) => {
   await page.goto('/en');
@@ -78,14 +78,21 @@ test('pt-BR prioritizes Pix QR/Copy-Paste alongside Crypto tabs while en/es stay
   await expect(page.locator('[role="tab"]')).toHaveCount(0);
 
   await page.goto('/pt-BR');
-  const pixTab = page.getByRole('tab', { name: 'Pix' });
   const cryptoTab = page.getByRole('tab', { name: 'Cripto' });
+  const pixTab = page.getByRole('tab', { name: 'Pix' });
+  await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
+  await expect(pixTab).toHaveAttribute('aria-selected', 'false');
+  await expect(page.getByRole('button', { name: 'Continuar para a Nicky' })).toBeDisabled();
+
+  await pixTab.click();
   await expect(pixTab).toHaveAttribute('aria-selected', 'true');
-  await expect(cryptoTab).toHaveAttribute('aria-selected', 'false');
   await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Doar com Pix' }).click();
   await expect(page.locator('.pix-qr-svg')).toBeVisible();
+  await expect(page.locator('.pix-details')).toContainText('Anjos do Bem · C6 Bank');
+  await expect(page.locator('.pix-recipient-sub')).toHaveText('Danuza de Souza Cardoso');
+  await expect(page.locator('.pix-key-row')).toHaveCount(0);
   await expect(page.locator('.pix-code')).toContainText('c365d425-8dc2-45a1-9acf-e5b0c63b6e37');
   await expect(page.locator('.pix-code')).toContainText('ANJOS DO BEM');
   await expect(page.locator('.pix-code')).toContainText('540520.00');
@@ -95,8 +102,4 @@ test('pt-BR prioritizes Pix QR/Copy-Paste alongside Crypto tabs while en/es stay
   await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
   await page.getByRole('button', { name: 'Doar com Pix' }).click();
   await expect(page.locator('.pix-code')).toContainText('540550.00');
-
-  await cryptoTab.click();
-  await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('button', { name: 'Continuar para a Nicky' })).toBeDisabled();
 });

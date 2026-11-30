@@ -16,8 +16,6 @@ import {
   Plus,
   Copy,
   Check,
-  QrCode,
-  Coins,
 } from 'lucide-react';
 import { copy, type Locale } from '@/lib/copy';
 import { checkoutUrl, parseAmount, presets } from '@/lib/donation';
@@ -49,9 +47,9 @@ export default function Campaign({
   const [amount, setAmount] = useState('20');
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState('');
-  const [payMethod, setPayMethod] = useState<'pix' | 'crypto'>('pix');
+  const [payMethod, setPayMethod] = useState<'pix' | 'crypto'>('crypto');
   const [pixCents, setPixCents] = useState<number | null>(null);
-  const [pixCopyStatus, setPixCopyStatus] = useState<'code' | 'key' | ''>('');
+  const [pixCopied, setPixCopied] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -72,13 +70,13 @@ export default function Campaign({
     setAmount(next);
     setError(false);
     setPixCents(null);
-    setPixCopyStatus('');
+    setPixCopied(false);
   }
 
   function switchPayMethod(next: 'pix' | 'crypto') {
     setPayMethod(next);
     setError(false);
-    setPixCopyStatus('');
+    setPixCopied(false);
   }
 
   function go() {
@@ -100,15 +98,15 @@ export default function Campaign({
     }
     setError(false);
     setPixCents(cents);
-    setPixCopyStatus('');
+    setPixCopied(false);
   }
 
-  async function copyPixText(value: string, kind: 'code' | 'key') {
+  async function copyPixCode(value: string) {
     try {
       await navigator.clipboard.writeText(value);
-      setPixCopyStatus(kind);
+      setPixCopied(true);
     } catch {
-      setPixCopyStatus('');
+      setPixCopied(false);
     }
   }
 
@@ -592,21 +590,10 @@ export default function Campaign({
                   onKeyDown={(e) => {
                     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                       e.preventDefault();
-                      switchPayMethod(payMethod === 'pix' ? 'crypto' : 'pix');
+                      switchPayMethod(payMethod === 'crypto' ? 'pix' : 'crypto');
                     }
                   }}
                 >
-                  <button
-                    type="button"
-                    role="tab"
-                    id="tab-pix"
-                    aria-selected={payMethod === 'pix'}
-                    aria-controls="panel-donation"
-                    onClick={() => switchPayMethod('pix')}
-                  >
-                    <QrCode size={16} aria-hidden="true" />
-                    <span>{t.tabPix}</span>
-                  </button>
                   <button
                     type="button"
                     role="tab"
@@ -615,8 +602,42 @@ export default function Campaign({
                     aria-controls="panel-donation"
                     onClick={() => switchPayMethod('crypto')}
                   >
-                    <Coins size={16} aria-hidden="true" />
+                    <svg className="pay-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.18" />
+                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                      <path
+                        d="M10.5 7v10m2.5-10v10m-4-8.5h4.2a2 2 0 0 1 0 4H9m0 0h4.7a2.1 2.1 0 0 1 0 4.2H9"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                     <span>{t.tabCrypto}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-pix"
+                    aria-selected={payMethod === 'pix'}
+                    aria-controls="panel-donation"
+                    onClick={() => switchPayMethod('pix')}
+                  >
+                    <svg className="pay-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M7.6 5.2a2.6 2.6 0 0 1 3.7 0l.7.7.7-.7a2.6 2.6 0 0 1 3.7 0l2.4 2.4a2.6 2.6 0 0 1 0 3.7l-.7.7.7.7a2.6 2.6 0 0 1 0 3.7l-2.4 2.4a2.6 2.6 0 0 1-3.7 0l-.7-.7-.7.7a2.6 2.6 0 0 1-3.7 0l-2.4-2.4a2.6 2.6 0 0 1 0-3.7l.7-.7-.7-.7a2.6 2.6 0 0 1 0-3.7l2.4-2.4Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M12 8.2 15.8 12 12 15.8 8.2 12Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>{t.tabPix}</span>
                   </button>
                 </div>
               )}
@@ -703,7 +724,12 @@ export default function Campaign({
                         <dl className="pix-details">
                           <div>
                             <dt>{t.pixRecipientLabel}</dt>
-                            <dd>Anjos do Bem · {PIX_CONFIG.bank}</dd>
+                            <dd>
+                              Anjos do Bem · {PIX_CONFIG.bank}
+                              <span className="pix-recipient-sub">
+                                {PIX_CONFIG.accountHolder}
+                              </span>
+                            </dd>
                           </div>
                           <div>
                             <dt>{t.pixMessageLabel}</dt>
@@ -717,37 +743,14 @@ export default function Campaign({
                           <button
                             type="button"
                             className="pix-copy-btn"
-                            onClick={() => copyPixText(pixPayload, 'code')}
+                            onClick={() => copyPixCode(pixPayload)}
                           >
-                            {pixCopyStatus === 'code' ? (
+                            {pixCopied ? (
                               <Check size={16} aria-hidden="true" />
                             ) : (
                               <Copy size={16} aria-hidden="true" />
                             )}
-                            <span>
-                              {pixCopyStatus === 'code' ? t.pixCodeCopied : t.pixCopyCode}
-                            </span>
-                          </button>
-                        </div>
-
-                        <div className="pix-key-row">
-                          <div className="pix-key-info">
-                            <span className="pix-field-label">{t.pixKeyLabel}</span>
-                            <code>{PIX_CONFIG.key}</code>
-                          </div>
-                          <button
-                            type="button"
-                            className="pix-key-btn"
-                            onClick={() => copyPixText(PIX_CONFIG.key, 'key')}
-                          >
-                            {pixCopyStatus === 'key' ? (
-                              <Check size={14} aria-hidden="true" />
-                            ) : (
-                              <Copy size={14} aria-hidden="true" />
-                            )}
-                            <span>
-                              {pixCopyStatus === 'key' ? t.pixKeyCopied : t.pixCopyKey}
-                            </span>
+                            <span>{pixCopied ? t.pixCodeCopied : t.pixCopyCode}</span>
                           </button>
                         </div>
                       </div>

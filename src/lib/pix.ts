@@ -1,6 +1,7 @@
 export const PIX_CONFIG = {
   key: 'c365d425-8dc2-45a1-9acf-e5b0c63b6e37',
   bank: 'C6 Bank',
+  accountHolder: 'Danuza de Souza Cardoso',
   merchantName: 'ANJOS DO BEM',
   merchantCity: 'RIO DE JANEIRO',
   message: 'Natal Brinquedos Anjos do Bem 2026',
