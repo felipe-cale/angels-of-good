@@ -214,3 +214,7 @@ The current opening uses a warm-white header/hero, evergreen human headline, red
 ## Care-first donation narrative
 
 The latest direction centers children and child–volunteer interaction, with warm cream (#fff7e9) and warm gallery paper (#f7ead8). The first image is a real volunteer–child moment, not a posed adult group. The sequence is invitation, photographic moments with children, verified institutional story, giving and FAQ. Image captions retain the prior Children’s Day context. Donation actions sit both in the opening and beside the photographs. The Christmas identity, localized logo and accessible ornaments remain. Do not invent hardship narratives, individual biographies, quotes, impact equivalents or totals.
+
+## Latest approved opening treatment
+
+The care-first content and image selection are retained. The header and hero return to evergreen (#0d4140), with white headline, gold campaign title and pale green supporting text. Decorative falling snow replaces the hanging ornaments. There is no visible motion control, by explicit user direction. The snow stays behind content, is noninteractive and hidden from accessibility APIs, and becomes static with reduced motion. Keep the single localized logo in the header.
