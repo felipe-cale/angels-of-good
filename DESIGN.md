@@ -198,3 +198,11 @@ Native disclosure rows use horizontal dividers, `20px` vertical padding and medi
 - **Don't** invent impact statistics or fabricate community evidence.
 - **Don't** reintroduce a video player while video remains deferred; retain the direct Instagram link.
 - **Don't** add shadows to the flat panel and control system.
+
+## Christmas artwork and gallery refinement
+
+The supplied English Christmas logo is the default for en/es; pt-BR uses the supplied Portuguese artwork. Both preserve transparency and have no white circular backing. Header and footer names follow the same language mapping. The English artwork supplies the default favicon.
+
+The gallery uses three equal desktop columns with natural portrait image ratios, then one column below 560px. Each image has a localized descriptive caption. These images are distinct from the hero ribbon. The institutional photo also keeps its natural 4:3 ratio. The mobile ribbon hides its system scrollbar while retaining horizontal touch scrolling and snapping.
+
+A visible mobile menu button discloses section links, closes after selection and supports Escape. Amount choices never wrap their text and use two columns below 560px. Focus is drawn around the complete currency-and-input frame. Header subtitle minimum size is 10px. The FAQ heading is sticky only on desktop.
