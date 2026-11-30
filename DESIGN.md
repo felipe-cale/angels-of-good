@@ -93,7 +93,7 @@ components:
 
 **Creative North Star: "A warm community Christmas"**
 
-Anjos do Bem combines an evergreen campaign opening, warm gold actions, generous type and authentic event photographs to make giving personal and clear. The approved logo anchors the identity; the warmth comes from people and colour. San Pedro informs hierarchy and cohesion while Anjos do Bem retains its own identity and institutional facts.
+Anjos do Bem combines a warm-white campaign opening, evergreen type, red campaign title, warm gold actions, generous type and authentic event photographs to make giving personal and clear. The approved logo anchors the identity; the warmth comes from people and colour. San Pedro informs hierarchy and cohesion while Anjos do Bem retains its own identity and institutional facts.
 
 The incumbent page uses broad photographic surfaces, strong section hierarchy and one focused giving panel. The community section pairs factual institutional copy with a real group photograph. The supplied logo also identifies the favicon.
 
@@ -109,7 +109,7 @@ The incumbent page uses broad photographic surfaces, strong section hierarchy an
 Deep evergreen, warm white and sunlit gold frame a softer mint gallery surface.
 
 ### Primary
-- **Evergreen:** Header, campaign opening, giving section and selected donation amounts; also foreground on light controls.
+- **Evergreen:** Giving section and selected donation amounts, with foreground on the light header, opening and controls.
 - **Warm Gold:** Primary giving actions and the prominent introductory lead; the action-hover token lightens buttons on hover.
 
 ### Neutral
@@ -144,17 +144,17 @@ The standard container is `1280px` wide including `36px` side padding. Header an
 
 Institutional content and giving use two columns. The desktop gallery uses `2fr 1fr 1fr`, and the FAQ uses `1fr 1.2fr`. Section padding generally spans `80px` to `100px`. At `800px`, gutters become `24px`, institutional content, giving and FAQ stack with `32px` gaps, and section padding becomes `60px` or `65px`. The institutional photograph follows its copy on mobile.
 
-The five-image opening ribbon has `12px` gaps and near-square crops. On mobile it becomes a horizontal snapping scroller, each image occupying `40%` of its width. The gallery becomes two columns with the first photograph spanning both. Footer columns reduce from three to two and then one at `400px`.
+The opening uses one natural-ratio community photograph with its previous-event caption. The gallery becomes two columns with the first photograph spanning both. Footer columns reduce from three to two and then one at `400px`.
 
 The first viewport must preserve readable campaign title, purpose, primary action and recognizable header logo. Full navigation hides at `800px`; a dedicated `40px` Instagram target remains beside the language control. The footer keeps both Instagram and Facebook visible.
 
 ## Elevation & Depth
 
-There are no box shadows in the shipped system. Section colour changes, image cropping, borders and warm-white panels supply depth. The large desktop logo rotates four degrees; sparse, low-opacity snowflake SVGs provide the existing seasonal detail.
+There are no box shadows in the shipped system. Section colour changes, image cropping, borders and warm-white panels supply depth. The brand appears once in the header. Hanging red, gold and green geometric ornaments provide the seasonal motion; a pause control and reduced-motion alternative are required.
 
 **The Flat Surface Rule.** Use tonal contrast and boundaries for separation; preserve the flat treatment of panels and controls.
 
-Ribbon photographs scale to `1.04` on hover through a `.25s ease` transform transition. Smooth anchor scrolling and this transition yield to the reduced-motion preference.
+The hanging ornaments sway through CSS transforms and pause on visitor request, offscreen or in a hidden tab. Reduced motion makes the ornaments static. Smooth anchor scrolling yields to the same preference.
 
 ## Shapes
 
@@ -178,7 +178,7 @@ Four equal-width amount choices use transparent backgrounds, fine borders, bold 
 
 ### Navigation
 
-The evergreen header aligns the circular logo and wordmark with section links, Instagram, language selection and a gold giving action. Navigation hover turns gold. The compact giving action hides at `1050px`; full navigation hides at `800px`, leaving mobile Instagram and language controls. Footer social links sit alongside sharing and privacy controls.
+The warm-white header aligns the circular logo and wordmark with section links, Instagram, language selection and a gold giving action. Navigation hover turns gold. The compact giving action hides at `1050px`; full navigation hides at `800px`, leaving mobile Instagram and language controls. Footer social links sit alongside sharing and privacy controls.
 
 ### FAQ
 
@@ -206,3 +206,7 @@ The supplied English Christmas logo is the default for en/es; pt-BR uses the sup
 The gallery uses three equal desktop columns with natural portrait image ratios, then one column below 560px. Each image has a localized descriptive caption. These images are distinct from the hero ribbon. The institutional photo also keeps its natural 4:3 ratio. The mobile ribbon hides its system scrollbar while retaining horizontal touch scrolling and snapping.
 
 A visible mobile menu button discloses section links, closes after selection and supports Escape. Amount choices never wrap their text and use two columns below 560px. Focus is drawn around the complete currency-and-input frame. Header subtitle minimum size is 10px. The FAQ heading is sticky only on desktop.
+
+## Distinctive Christmas opening
+
+The current opening uses a warm-white header/hero, evergreen human headline, red campaign title, gold action and a real community photograph. The brand artwork appears once in the header. The former dark hero, repeated large logo, photographic ribbon and scattered snowflakes are retired. About uses the toy collection photograph, preserving prior-event provenance. Three hanging red/gold/green ornaments supply the Christmas motion beside the hero photo, with a compact mobile layout. A localized pause/resume control, offscreen/document-hidden pause and a static reduced-motion state are required. See docs/christmas-motion.md for the motion budget.
