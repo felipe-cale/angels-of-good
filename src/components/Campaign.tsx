@@ -602,18 +602,14 @@ export default function Campaign({
                     aria-controls="panel-donation"
                     onClick={() => switchPayMethod('crypto')}
                   >
-                    <svg className="pay-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.18" />
-                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                      <path
-                        d="M10.5 7v10m2.5-10v10m-4-8.5h4.2a2 2 0 0 1 0 4H9m0 0h4.7a2.1 2.1 0 0 1 0 4.2H9"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <Image
+                      className="pay-tab-icon"
+                      src="/images/bitcoin-icon.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                      loading="eager"
+                    />
                     <span>{t.tabCrypto}</span>
                   </button>
                   <button
@@ -624,19 +620,14 @@ export default function Campaign({
                     aria-controls="panel-donation"
                     onClick={() => switchPayMethod('pix')}
                   >
-                    <svg className="pay-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M7.6 5.2a2.6 2.6 0 0 1 3.7 0l.7.7.7-.7a2.6 2.6 0 0 1 3.7 0l2.4 2.4a2.6 2.6 0 0 1 0 3.7l-.7.7.7.7a2.6 2.6 0 0 1 0 3.7l-2.4 2.4a2.6 2.6 0 0 1-3.7 0l-.7-.7-.7.7a2.6 2.6 0 0 1-3.7 0l-2.4-2.4a2.6 2.6 0 0 1 0-3.7l.7-.7-.7-.7a2.6 2.6 0 0 1 0-3.7l2.4-2.4Z"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M12 8.2 15.8 12 12 15.8 8.2 12Z"
-                        fill="currentColor"
-                      />
-                    </svg>
+                    <Image
+                      className="pay-tab-icon"
+                      src="/images/pix-icon.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                      loading="eager"
+                    />
                     <span>{t.tabPix}</span>
                   </button>
                 </div>
@@ -730,10 +721,6 @@ export default function Campaign({
                                 {PIX_CONFIG.accountHolder}
                               </span>
                             </dd>
-                          </div>
-                          <div>
-                            <dt>{t.pixMessageLabel}</dt>
-                            <dd>{PIX_CONFIG.message}</dd>
                           </div>
                         </dl>
 
