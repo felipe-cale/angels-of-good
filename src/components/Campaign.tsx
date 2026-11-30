@@ -1,27 +1,669 @@
 /* eslint-disable @next/next/no-location-assign-relative-destination */
-"use client";
-import {useState, useEffect} from 'react';
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import {ArrowRight, Globe, Share2, Gift, Menu, X} from 'lucide-react';
-import {copy, type Locale} from '@/lib/copy';
-import {checkoutUrl,parseAmount,presets} from '@/lib/donation';
+import {
+  ArrowRight,
+  Globe,
+  Share2,
+  Gift,
+  Menu,
+  X,
+  MapPin,
+  Sparkles,
+  ShieldCheck,
+  Plus,
+} from 'lucide-react';
+import { copy, type Locale } from '@/lib/copy';
+import { checkoutUrl, parseAmount, presets } from '@/lib/donation';
+import { brandFor } from '@/lib/brand';
 import InstagramIcon from './InstagramIcon';
-import {brandFor} from '@/lib/brand';
 import ChristmasSnowfall from './ChristmasSnowfall';
-export default function Campaign({locale,t}:{locale:Locale;t:(typeof copy)[Locale]}) {
- const brand=brandFor(locale); const [menuOpen,setMenuOpen]=useState(false);
- const [amount,setAmount]=useState('20'); useEffect(()=>{const saved=sessionStorage.getItem('donationAmount'); if(saved) setTimeout(()=>setAmount(saved),0);document.documentElement.lang=locale},[locale]); const [error,setError]=useState(false); const [notice,setNotice]=useState('');
- const recipient=process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || 'NS66C'; const enabled=process.env.NEXT_PUBLIC_DONATIONS_ENABLED === 'true';
- const allowReference=process.env.NEXT_PUBLIC_ALLOW_REFERENCE_TEST === 'true'; const available=!!checkoutUrl(2000,recipient,enabled,allowReference);
- function go(){const cents=parseAmount(amount,locale);if(!cents){setError(true);return} const url=checkoutUrl(cents,recipient,enabled,allowReference);if(url)window.open(url,'_blank','noopener,noreferrer')}
- async function share(){try{if(navigator.share)await navigator.share({title:'Anjos do Bem',url:location.href});else {await navigator.clipboard.writeText(location.href);setNotice(t.copied)}}catch{setNotice(t.shareFail)}}
- return <><header className="header"><a className="brand" href="#top" aria-label={brand.name}><Image className="brand-logo" src={brand.logo} alt="" width={65} height={65}/><span>{brand.name}<small>{brand.subtitle}</small></span></a><nav aria-label={t.menu}><a href="#about">{t.navAbout}</a><a href="#moments">{t.navMoments}</a><a href="#give">{t.navGive}</a><a className="instagram-link" href="https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/" target="_blank" rel="noopener noreferrer"><InstagramIcon/><span>Instagram</span></a></nav><div className="head-right"><a className="mobile-instagram" aria-label="Instagram · Danuza Souza" href="https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/" target="_blank" rel="noopener noreferrer"><InstagramIcon/></a><label className="language"><Globe size={17} aria-hidden="true"/><span className="sr">{t.lang}</span><select aria-label={t.lang} value={locale} onChange={e=>{document.cookie='locale='+encodeURIComponent(e.target.value)+'; path=/; max-age=31536000; SameSite=Lax';sessionStorage.setItem('donationAmount',(document.getElementById('amount') as HTMLInputElement).value);location.href='/'+e.target.value+location.hash}}><option value="en">EN</option><option value="pt-BR">PT</option><option value="es">ES</option></select></label><button type="button" className="menu-toggle" aria-label={t.menu} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={21}/>:<Menu size={21}/>}</button><a className="header-cta" href="#give">{t.navGive} <ArrowRight size={16}/></a></div></header><nav id="mobile-navigation" className="mobile-navigation" hidden={!menuOpen} aria-label={t.menu} onKeyDown={e=>{if(e.key==='Escape')setMenuOpen(false)}}>{[['#about',t.navAbout],['#moments',t.navMoments],['#give',t.navGive]].map(([href,label])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}<ArrowRight size={18}/></a>)}</nav>
- <main id="top"><section className="hero"><ChristmasSnowfall/><div className="hero-inner"><div className="hero-copy"><h1>{t.heroLead}</h1><p className="hero-lead">{t.heroTitle}</p><p className="hero-intro">{t.intro}</p><div className="actions"><a className="button gold" href="#give">{t.action} <ArrowRight size={18}/></a><a className="hero-secondary" href="#moments">{t.discover} <span aria-hidden="true">↓</span></a></div></div><div className="hero-visual"><figure className="hero-community-photo"><Image src="/images/hero-care.webp" alt={t.heroPhotoAlt} width={900} height={1200} sizes="(max-width: 800px) 100vw, 45vw" priority/><figcaption>{t.caption}</figcaption></figure></div></div></section>
- <section id="moments" className="moments"><div className="wrap"><div className="section-head"><h2>{t.moments}</h2><p>{t.momentsBody}</p></div><div className="gallery">{[{src:'/images/playful-care.webp',width:677,height:1200,label:t.galleryGroup},{src:'/images/children-together.webp',width:900,height:1200,label:t.galleryVolunteers},{src:'/images/community-day.webp',width:900,height:1200,label:t.galleryStreet}].map(photo=><figure key={photo.src}><Image src={photo.src} alt={photo.label} width={photo.width} height={photo.height} sizes="(max-width: 560px) 100vw, 33vw"/><figcaption>{photo.label}</figcaption></figure>)}</div><div className="moments-action"><p className="gallery-caption">{t.caption}</p><a className="button gold" href="#give">{t.action}<ArrowRight size={18}/></a></div></div></section>
- <section id="about" className="about wrap"><figure className="organizer-photo"><Image src="/images/toys.webp" alt={t.galleryAlt} width={1600} height={720} sizes="(max-width: 800px) 100vw, 380px"/><figcaption>{t.caption}</figcaption></figure><div className="about-copy"><h2>{t.aboutTitle}</h2><p>{t.about}</p><div className="rule"><h3><Gift size={22} aria-hidden="true"/>{t.where}</h3><p>{t.whereBody}</p></div></div><figure className="team-photo"><Image src="/images/community.webp" alt={t.teamCaption} width={1600} height={1200} sizes="(max-width: 800px) 100vw, 760px"/><figcaption>{t.teamCaption}</figcaption></figure></section>
+import RioPostcardMap from './RioPostcardMap';
 
+const INSTAGRAM_URL =
+  'https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/';
+const FACEBOOK_URL = 'https://www.facebook.com/projetocompartilharsorrisos/';
 
+export default function Campaign({
+  locale,
+  t,
+}: {
+  locale: Locale;
+  t: (typeof copy)[Locale];
+}) {
+  const brand = brandFor(locale);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [amount, setAmount] = useState('20');
+  const [error, setError] = useState(false);
+  const [notice, setNotice] = useState('');
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
- <section id="give" className="give"><div className="wrap give-grid"><div><p className="label">ANJOS DO BEM · 2026</p><h2>{t.donate}</h2><p>{t.donateBody}</p></div><div className="donation">{available && recipient.toUpperCase() === 'NS66C' && <p className="test-notice" role="status">{t.testNotice}</p>}<div className="presets" role="group" aria-label="USD"><span className="sr">USD</span>{presets.map(n=><button type="button" key={n} onClick={()=>{setAmount(String(n));setError(false)}} aria-pressed={amount===String(n)}>USD {n}</button>)}</div><label htmlFor="amount">{t.other}</label><div className="amount-row"><span aria-hidden="true">$</span><input id="amount" inputMode="decimal" value={amount} onChange={e=>{setAmount(e.target.value);setError(false)}} aria-invalid={error} aria-describedby={error?'amount-error':undefined}/></div>{error&&<p id="amount-error" role="alert">{t.error}</p>}<button className="button gold donate-button" onClick={go} disabled={!available}>{t.continue}<ArrowRight size={18}/></button>{!available&&<p className="notice" role="status">{t.disabled}</p>}</div></div></section>
- <section className="faq wrap"><h2>{t.faq}</h2><div>{([[t.q1,t.a1],[t.q2,t.a2],[t.q3,t.a3],[t.q4,t.a4]] as const).map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section></main><footer><div className="wrap footer-grid"><div><a className="footer-brand" href="#top">{brand.name}</a><p>{t.footer}</p></div><div className="social-links"><a className="instagram-link" href="https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/" target="_blank" rel="noopener noreferrer"><InstagramIcon/> Instagram · Danuza Souza</a><a href="https://www.facebook.com/projetocompartilharsorrisos/" target="_blank" rel="noopener noreferrer">{t.social} ↗</a><button onClick={share}><Share2 size={16}/>{t.share}</button><p role="status">{notice}</p><details><summary>{t.privacy}</summary><p>{t.privacyText}</p></details></div><p>© 2026 Anjos do Bem</p></div></footer></>
+  useEffect(() => {
+    const saved = sessionStorage.getItem('donationAmount');
+    if (saved) setTimeout(() => setAmount(saved), 0);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || 'NS66C';
+  const enabled = process.env.NEXT_PUBLIC_DONATIONS_ENABLED === 'true';
+  const allowReference = process.env.NEXT_PUBLIC_ALLOW_REFERENCE_TEST === 'true';
+  const available = !!checkoutUrl(2000, recipient, enabled, allowReference);
+
+  function go() {
+    const cents = parseAmount(amount, locale);
+    if (!cents) {
+      setError(true);
+      return;
+    }
+    const url = checkoutUrl(cents, recipient, enabled, allowReference);
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  async function share() {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Anjos do Bem', url: location.href });
+      } else {
+        await navigator.clipboard.writeText(location.href);
+        setNotice(t.copied);
+      }
+    } catch {
+      setNotice(t.shareFail);
+    }
+  }
+
+  const galleryItems = [
+    {
+      src: '/images/playful-care.webp',
+      width: 677,
+      height: 1200,
+      label: t.galleryGroup,
+      posClass: 'pos-playful',
+    },
+    {
+      src: '/images/celebration.webp',
+      width: 1200,
+      height: 1600,
+      label: t.galleryVolunteers,
+      posClass: 'pos-celebration',
+    },
+    {
+      src: '/images/community-day.webp',
+      width: 900,
+      height: 1200,
+      label: t.galleryStreet,
+      posClass: 'pos-community',
+    },
+  ];
+
+  const journeySteps = [
+    { num: '01', title: t.step1Title, body: t.step1Body },
+    { num: '02', title: t.step2Title, body: t.step2Body },
+    { num: '03', title: t.step3Title, body: t.step3Body },
+  ];
+
+  const milestones = [
+    { year: t.milestone1Year, text: t.milestone1Text },
+    { year: t.milestone2Year, text: t.milestone2Text },
+    { year: t.milestone3Year, text: t.milestone3Text },
+  ];
+
+  const faqs = [
+    [t.q1, t.a1],
+    [t.q2, t.a2],
+    [t.q3, t.a3],
+    [t.q4, t.a4],
+  ] as const;
+
+  return (
+    <>
+      <a className="skip-link" href="#top">
+        {t.skipToContent}
+      </a>
+
+      <header className="header">
+        <a className="brand" href="#top" aria-label={brand.name}>
+          <Image
+            className="brand-logo"
+            src={brand.logo}
+            alt=""
+            width={65}
+            height={65}
+            priority
+          />
+          <span>
+            {brand.name}
+            <small>{brand.subtitle}</small>
+          </span>
+        </a>
+
+        <nav aria-label={t.menu}>
+          <a href="#moments">{t.navMoments}</a>
+          <a href="#place">{t.navPlace}</a>
+          <a href="#about">{t.navAbout}</a>
+          <a href="#faq">{t.navFaq}</a>
+          <a
+            className="instagram-link"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <InstagramIcon />
+            <span>Instagram</span>
+          </a>
+        </nav>
+
+        <div className="head-right">
+          <a
+            className="mobile-instagram"
+            aria-label="Instagram · Danuza Souza"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <InstagramIcon />
+          </a>
+
+          <label className="language">
+            <Globe size={16} aria-hidden="true" />
+            <span className="sr">{t.lang}</span>
+            <select
+              aria-label={t.lang}
+              value={locale}
+              onChange={(e) => {
+                document.cookie =
+                  'locale=' +
+                  encodeURIComponent(e.target.value) +
+                  '; path=/; max-age=31536000; SameSite=Lax';
+                sessionStorage.setItem(
+                  'donationAmount',
+                  (document.getElementById('amount') as HTMLInputElement).value
+                );
+                location.href = '/' + e.target.value + location.hash;
+              }}
+            >
+              <option value="en">EN</option>
+              <option value="pt-BR">PT</option>
+              <option value="es">ES</option>
+            </select>
+          </label>
+
+          <button
+            ref={menuToggleRef}
+            type="button"
+            className="menu-toggle"
+            aria-label={t.menu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? (
+              <X size={21} aria-hidden="true" />
+            ) : (
+              <Menu size={21} aria-hidden="true" />
+            )}
+          </button>
+
+          <a className="header-cta" href="#give">
+            {t.navGive} <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <nav
+        id="mobile-navigation"
+        className="mobile-navigation"
+        hidden={!menuOpen}
+        aria-label={t.menu}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            setMenuOpen(false);
+            menuToggleRef.current?.focus();
+          }
+        }}
+      >
+        {[
+          ['#moments', t.navMoments],
+          ['#place', t.navPlace],
+          ['#about', t.navAbout],
+          ['#faq', t.navFaq],
+          ['#give', t.navGive],
+        ].map(([href, label]) => (
+          <a key={href} href={href} onClick={() => setMenuOpen(false)}>
+            {label}
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+
+      <main id="top" tabIndex={-1}>
+        <section className="hero">
+          <ChristmasSnowfall />
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <p className="hero-eyebrow">
+                <Sparkles size={14} aria-hidden="true" />
+                <span>{t.heroTitle}</span>
+              </p>
+              <h1>{t.heroLead}</h1>
+              <p className="hero-intro">{t.intro}</p>
+              <div className="actions">
+                <a className="button gold" href="#give">
+                  <span>{t.action}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
+                <a className="hero-secondary" href="#moments">
+                  <span>{t.discover}</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <ul className="hero-trust" aria-label={t.placeEyebrow}>
+                <li>
+                  <MapPin size={15} aria-hidden="true" />
+                  <span>{t.heroTrustPlace}</span>
+                </li>
+                <li>
+                  <Gift size={15} aria-hidden="true" />
+                  <span>{t.heroTrustSince}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="hero-visual">
+              <figure className="hero-collage">
+                <div className="hero-collage-stage">
+                  <svg
+                    className="hero-star hero-star-top"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <svg
+                    className="hero-star hero-star-side"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <div className="hero-photo-primary">
+                    <Image
+                      src="/images/hero-care.webp"
+                      alt={t.heroPhotoAlt}
+                      width={900}
+                      height={1200}
+                      sizes="(max-width: 860px) 92vw, 38vw"
+                      priority
+                    />
+                  </div>
+                  <div className="hero-photo-secondary">
+                    <Image
+                      src="/images/gifts.webp"
+                      alt={t.heroAccentAlt}
+                      width={1200}
+                      height={1600}
+                      sizes="(max-width: 860px) 44vw, 18vw"
+                      priority
+                    />
+                  </div>
+                </div>
+                <figcaption className="hero-caption">{t.caption}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="moments" className="moments">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <p className="eyebrow">{t.momentsEyebrow}</p>
+                <h2>{t.moments}</h2>
+              </div>
+              <p className="section-lead">{t.momentsBody}</p>
+            </div>
+
+            <div className="gallery">
+              {galleryItems.map((photo) => (
+                <figure className="photo-print" key={photo.src}>
+                  <div className="photo-print-frame">
+                    <Image
+                      className={photo.posClass}
+                      src={photo.src}
+                      alt={photo.label}
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(max-width: 860px) 100vw, 33vw"
+                      loading="eager"
+                    />
+                  </div>
+                  <figcaption>{photo.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <div className="moments-action">
+              <p className="gallery-caption">{t.momentsClose}</p>
+              <a className="button gold" href="#give">
+                <span>{t.action}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="place" className="place">
+          <div className="wrap place-grid">
+            <RioPostcardMap
+              label={t.placeMapLabel}
+              badge={t.placeBadge}
+              regionTitle={t.mapRegionTitle}
+              regionSub={t.mapRegionSub}
+              cityLabel={t.mapCityLabel}
+              oceanLabel={t.mapOceanLabel}
+            />
+
+            <div className="place-copy">
+              <p className="eyebrow">{t.placeEyebrow}</p>
+              <h2>{t.placeTitle}</h2>
+              <p className="place-body">{t.placeBody}</p>
+
+              <ol className="journey-steps">
+                {journeySteps.map((step) => (
+                  <li key={step.num}>
+                    <span className="step-num" aria-hidden="true">
+                      {step.num}
+                    </span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about">
+          <div className="wrap about-grid">
+            <div className="about-copy">
+              <p className="eyebrow">{t.aboutEyebrow}</p>
+              <h2>{t.aboutTitle}</h2>
+              <p className="about-prose">{t.about}</p>
+
+              <div className="rule">
+                <h3>
+                  <Gift size={20} aria-hidden="true" />
+                  <span>{t.where}</span>
+                </h3>
+                <p>{t.whereBody}</p>
+              </div>
+
+              <ul className="about-milestones">
+                {milestones.map((m) => (
+                  <li key={m.year}>
+                    <strong>{m.year}</strong>
+                    <span>{m.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                className="story-link"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon />
+                <span>{t.watch} ↗</span>
+              </a>
+            </div>
+
+            <div className="about-media">
+              <figure className="team-photo photo-print">
+                <div className="team-photo-frame">
+                  <Image
+                    src="/images/community.webp"
+                    alt={t.teamCaption}
+                    width={1600}
+                    height={1200}
+                    sizes="(max-width: 860px) 100vw, 48vw"
+                    loading="eager"
+                  />
+                </div>
+                <div className="card-meta-row">
+                  <span className="card-meta-pill">
+                    <MapPin size={13} aria-hidden="true" />
+                    <span>{t.placeBadge}</span>
+                  </span>
+                </div>
+                <figcaption>{t.teamCaption}</figcaption>
+              </figure>
+
+              <figure className="toys-photo photo-print">
+                <div className="toys-photo-frame">
+                  <Image
+                    src="/images/toys.webp"
+                    alt={t.toysCaption}
+                    width={1600}
+                    height={720}
+                    sizes="(max-width: 860px) 100vw, 48vw"
+                    loading="eager"
+                  />
+                </div>
+                <figcaption>{t.toysCaption}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="give" className="give">
+          <div className="give-sparkles" aria-hidden="true">
+            <span className="give-sparkle s1">✦</span>
+            <span className="give-sparkle s2">❄</span>
+            <span className="give-sparkle s3">✦</span>
+            <span className="give-sparkle s4">❄</span>
+          </div>
+
+          <div className="wrap give-grid">
+            <div className="give-info">
+              <p className="eyebrow eyebrow-gold">{t.year}</p>
+              <h2>{t.donate}</h2>
+              <p className="give-body">{t.donateBody}</p>
+
+              <div className="trust-card">
+                <div className="trust-card-head">
+                  <Image
+                    className="trust-logo"
+                    src={brand.logo}
+                    alt=""
+                    width={44}
+                    height={44}
+                    loading="eager"
+                  />
+                  <div>
+                    <strong>{brand.name}</strong>
+                    <span>{brand.subtitle}</span>
+                  </div>
+                </div>
+
+                <dl className="trust-list">
+                  <div>
+                    <dt>{t.trustOrgLabel}</dt>
+                    <dd>{t.trustOrgValue}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.trustUseLabel}</dt>
+                    <dd>{t.trustUseValue}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.trustPayLabel}</dt>
+                    <dd>{t.trustPayValue}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.trustVerifyLabel}</dt>
+                    <dd className="trust-verify-links">
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.trustVerifyInstagram} ↗
+                      </a>
+                      <a
+                        href={FACEBOOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.trustVerifyFacebook} ↗
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div className="donation">
+              {available && recipient.toUpperCase() === 'NS66C' && (
+                <p className="test-notice" role="status">
+                  {t.testNotice}
+                </p>
+              )}
+
+              {!available && (
+                <p className="unavailable-notice" role="status">
+                  {t.disabled}
+                </p>
+              )}
+
+              <div className="presets" role="group" aria-label="USD">
+                <span className="sr">USD</span>
+                {presets.map((n) => (
+                  <button
+                    type="button"
+                    key={n}
+                    onClick={() => {
+                      setAmount(String(n));
+                      setError(false);
+                    }}
+                    aria-pressed={amount === String(n)}
+                  >
+                    USD {n}
+                  </button>
+                ))}
+              </div>
+
+              <label htmlFor="amount">{t.other}</label>
+              <div className="amount-row">
+                <span aria-hidden="true">$</span>
+                <input
+                  id="amount"
+                  inputMode="decimal"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    setError(false);
+                  }}
+                  aria-invalid={error}
+                  aria-describedby={error ? 'amount-error' : undefined}
+                />
+              </div>
+
+              {error && (
+                <p id="amount-error" role="alert">
+                  {t.error}
+                </p>
+              )}
+
+              <button
+                className="button gold donate-button"
+                onClick={go}
+                disabled={!available}
+              >
+                <span>{t.continue}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+
+              <p className="checkout-reassurance">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>{t.checkoutTrustNote}</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="faq wrap">
+          <div className="faq-head">
+            <p className="eyebrow">{t.faqEyebrow}</p>
+            <h2>{t.faq}</h2>
+            <p className="faq-intro">{t.faqIntro}</p>
+          </div>
+
+          <div className="faq-list">
+            {faqs.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  <span>{q}</span>
+                  <Plus className="faq-icon" size={18} aria-hidden="true" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="wrap footer-grid">
+          <div className="footer-brand-wrap">
+            <a className="footer-brand" href="#top">
+              {brand.name}
+            </a>
+            <p>{t.footer}</p>
+          </div>
+
+          <div className="social-links">
+            <a
+              className="instagram-link"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon />
+              <span>Instagram · Danuza Souza</span>
+            </a>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.social} ↗
+            </a>
+            <button type="button" onClick={share}>
+              <Share2 size={16} aria-hidden="true" />
+              <span>{t.share}</span>
+            </button>
+            <p className="share-status" role="status">
+              {notice}
+            </p>
+            <details>
+              <summary>{t.privacy}</summary>
+              <p>{t.privacyText}</p>
+            </details>
+          </div>
+
+          <p className="footer-copy">© 2026 Anjos do Bem</p>
+        </div>
+      </footer>
+    </>
+  );
 }
