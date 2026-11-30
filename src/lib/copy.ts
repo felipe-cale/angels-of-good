@@ -3,15 +3,19 @@ export const copy = {
     skipToContent: 'Skip to main content',
     organizerAlt: 'Portrait of Danuza Souza, organizer of Anjos do Bem',
     organizerRole: 'Social worker and organizer of Anjos do Bem',
-    teamCaption: 'Volunteers gathered at our previous Children’s Day event',
-    toysCaption: 'Toys prepared by the community for our previous Children’s Day event',
+    teamCaption:
+      'Volunteers and friends who bring each gathering to life — photographed at our latest Children’s Day.',
+    toysCaption: 'Toys sorted with care for our latest Children’s Day gathering.',
     heroPhotoAlt: 'A volunteer and a child during our previous Children’s Day event',
     heroAccentAlt:
       'A child hugging a plush toy in front of toys gathered at our previous Children’s Day event',
     menu: 'Navigation menu',
-    galleryGroup: 'A playful moment shared by children and volunteers',
-    galleryVolunteers: 'A volunteer lifting a smiling child during our previous Children’s Day event',
-    galleryStreet: 'Children and adults at the community event',
+    galleryGroup:
+      'Laughter, outstretched hands, and playful moments that turn the street into a celebration.',
+    galleryVolunteers:
+      'A joyful lift and an easy smile that capture what it means to show up together.',
+    galleryStreet:
+      'Families, neighbors, and children gathered for a warm afternoon together in the community.',
     heroTitle: 'Christmas Toy Campaign 2026',
     heroLead: 'A Christmas gift. A little more joy.',
     heroPhotos: 'Moments from our latest Children’s Day event',
@@ -28,12 +32,13 @@ export const copy = {
       'Help buy Christmas toys for children in communities across Rio de Janeiro’s West Zone. A small act of care can become part of their Christmas.',
     action: 'Help buy Christmas gifts',
     discover: 'See our moments of care',
-    caption: 'A moment from our latest Children’s Day event',
+    caption: 'A simple moment of care from our latest Children’s Day.',
     momentsEyebrow: 'Real community moments',
     moments: 'Care lives in the little moments.',
     momentsBody:
       'Play, connection and time with the children. These photographs from our latest Children’s Day event show the care behind this Christmas campaign.',
-    momentsClose: 'Every photograph documents our community’s latest Children’s Day gathering.',
+    momentsClose:
+      'Real moments from our latest Children’s Day gathering — the same care we want to share this Christmas.',
     placeEyebrow: 'Rio de Janeiro · West Zone',
     placeTitle: 'From anywhere in the world to Rio’s West Zone.',
     placeBody:
@@ -129,15 +134,19 @@ export const copy = {
     skipToContent: 'Ir para o conteúdo principal',
     organizerAlt: 'Retrato de Danuza Souza, organizadora do Anjos do Bem',
     organizerRole: 'Assistente social e organizadora do Anjos do Bem',
-    teamCaption: 'Voluntários reunidos na última ação de Dia das Crianças',
-    toysCaption: 'Brinquedos reunidos pela comunidade na última ação de Dia das Crianças',
+    teamCaption:
+      'Voluntários e amigos que colocam a mão na massa em cada encontro — registro do último Dia das Crianças.',
+    toysCaption:
+      'Brinquedos separados com cuidado para a entrega na última ação de Dia das Crianças.',
     heroPhotoAlt: 'Um voluntário e uma criança durante a última ação de Dia das Crianças',
     heroAccentAlt:
       'Criança abraçando um brinquedo de pelúcia diante dos brinquedos da última ação de Dia das Crianças',
     menu: 'Menu de navegação',
-    galleryGroup: 'Um momento de brincadeira entre crianças e voluntários',
-    galleryVolunteers: 'Voluntária erguendo uma criança sorrindo na última ação de Dia das Crianças',
-    galleryStreet: 'Crianças e adultos na ação da comunidade',
+    galleryGroup: 'Risadas, mãos dadas e brincadeiras que transformam a rua em festa.',
+    galleryVolunteers:
+      'Um abraço no alto e um sorriso leve que resume o espírito de estar junto.',
+    galleryStreet:
+      'Famílias, vizinhos e crianças reunidos em uma tarde de encontro na comunidade.',
     heroTitle: 'Campanha de Brinquedos de Natal 2026',
     heroLead: 'Um presente de Natal. Um gesto de carinho.',
     heroPhotos: 'Momentos da nossa última ação de Dia das Crianças',
@@ -154,12 +163,13 @@ export const copy = {
       'Ajude a comprar brinquedos de Natal para crianças de comunidades da Zona Oeste do Rio. Um pequeno gesto de cuidado pode fazer parte do Natal delas.',
     action: 'Quero ajudar neste Natal',
     discover: 'Veja nossos momentos de cuidado',
-    caption: 'Um momento da nossa última ação de Dia das Crianças',
+    caption: 'Um gesto simples do nosso último Dia das Crianças.',
     momentsEyebrow: 'Registros da comunidade',
     moments: 'O cuidado aparece nos pequenos gestos.',
     momentsBody:
       'Brincadeiras, encontros e atenção às crianças. Estes registros da última ação de Dia das Crianças mostram o carinho que inspira nossa campanha de Natal.',
-    momentsClose: 'Todos os registros documentam a última ação comunitária de Dia das Crianças.',
+    momentsClose:
+      'Registros reais do nosso último Dia das Crianças — o mesmo carinho que queremos levar neste Natal.',
     placeEyebrow: 'Rio de Janeiro · Zona Oeste',
     placeTitle: 'De qualquer lugar do mundo até a Zona Oeste do Rio.',
     placeBody:
@@ -257,16 +267,19 @@ export const copy = {
     skipToContent: 'Ir al contenido principal',
     organizerAlt: 'Retrato de Danuza Souza, organizadora de Anjos do Bem',
     organizerRole: 'Trabajadora social y organizadora de Anjos do Bem',
-    teamCaption: 'Voluntarios reunidos en nuestra última acción del Día del Niño',
-    toysCaption: 'Juguetes reunidos por la comunidad en nuestra última acción del Día del Niño',
+    teamCaption:
+      'Voluntarios y amigos que hacen posible cada encuentro — recuerdo del último Día del Niño.',
+    toysCaption:
+      'Juguetes preparados con cariño para nuestra última jornada del Día del Niño.',
     heroPhotoAlt: 'Un voluntario y un niño durante nuestra última acción del Día del Niño',
     heroAccentAlt:
       'Un niño abrazando un peluche frente a juguetes reunidos en nuestra última acción del Día del Niño',
     menu: 'Menú de navegación',
-    galleryGroup: 'Un momento de juego entre niños y voluntarios',
+    galleryGroup: 'Risas, manos tendidas y juegos que convierten la calle en una fiesta.',
     galleryVolunteers:
-      'Una voluntaria levantando a un niño sonriendo en nuestra última acción del Día del Niño',
-    galleryStreet: 'Niños y adultos en la actividad comunitaria',
+      'Un abrazo en lo alto y una sonrisa sincera que reflejan la alegría de compartir.',
+    galleryStreet:
+      'Familias, vecinos y niños reunidos en una tarde de encuentro en la comunidad.',
     heroTitle: 'Campaña Navideña de Juguetes 2026',
     heroLead: 'Un regalo de Navidad. Un gesto de cariño.',
     heroPhotos: 'Momentos de nuestra última acción del Día del Niño',
@@ -283,12 +296,13 @@ export const copy = {
       'Ayuda a comprar juguetes navideños para niños de comunidades de la Zona Oeste de Río de Janeiro. Un pequeño gesto de cuidado puede formar parte de su Navidad.',
     action: 'Quiero ayudar esta Navidad',
     discover: 'Conoce nuestros momentos de cuidado',
-    caption: 'Un momento de nuestra última acción del Día del Niño',
+    caption: 'Un gesto sencillo de nuestro último Día del Niño.',
     momentsEyebrow: 'Momentos reales de la comunidad',
     moments: 'El cariño está en los pequeños gestos.',
     momentsBody:
       'Juegos, encuentros y atención a los niños. Estas fotos de nuestra última acción del Día del Niño muestran el cariño que inspira esta campaña navideña.',
-    momentsClose: 'Cada fotografía documenta la última jornada comunitaria del Día del Niño.',
+    momentsClose:
+      'Recuerdos reales de nuestro último Día del Niño: el mismo cariño que queremos compartir esta Navidad.',
     placeEyebrow: 'Río de Janeiro · Zona Oeste',
     placeTitle: 'Desde cualquier lugar del mundo hasta la Zona Oeste de Río.',
     placeBody:
