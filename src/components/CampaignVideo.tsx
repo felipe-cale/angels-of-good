@@ -1,0 +1,3 @@
+import {ArrowRight} from 'lucide-react';
+type Props={title:string;description:string;linkLabel:string;src?:string;poster?:string};
+export default function CampaignVideo({title,description,linkLabel,src,poster}:Props){return <section className="video-block wrap"><div><h2>{title}</h2><p>{description}</p>{src && <video controls preload="metadata" playsInline poster={poster} style={{width:'100%',maxWidth:'720px',marginTop:24}}><source src={src} type="video/mp4"/></video>}</div><a className="text-link dark" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/">{linkLabel} <ArrowRight size={16} aria-hidden="true"/></a></section>}

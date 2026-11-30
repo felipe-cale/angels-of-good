@@ -1,2 +1,2 @@
 import './globals.css';
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html> }
+export default async function RootLayout({children,params}:{children:React.ReactNode;params:Promise<{locale?:string}>}) { const {locale}=await params; return <html lang={locale || 'en'}><body>{children}</body></html> }
