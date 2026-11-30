@@ -1,4 +1,42 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import jsQR from 'jsqr';
+
+async function decodePixQrAtSize(page: Page, px: number): Promise<string | null> {
+  const rgba = await page.evaluate(async (size) => {
+    const svg = document.querySelector('.pix-qr-svg') as SVGSVGElement | null;
+    if (!svg) return null;
+    const color = getComputedStyle(svg).color;
+    const clone = svg.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', String(size));
+    clone.setAttribute('height', String(size));
+    clone.style.color = color;
+    const xml = new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('SVG rasterize error'));
+        img.src = url;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, 0, 0, size, size);
+      return Array.from(ctx.getImageData(0, 0, size, size).data);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }, px);
+  if (!rgba) return null;
+  const decoded = jsQR(Uint8ClampedArray.from(rgba), px, px);
+  return decoded ? decoded.data : null;
+}
 
 test('defaults to English and blocks checkout', async ({ page }) => {
   await page.goto('/');
@@ -96,6 +134,13 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
 
   await page.getByRole('button', { name: 'Doar com Pix' }).click();
   await expect(page.locator('.pix-qr-svg')).toBeVisible();
+  const qrColor = await page
+    .locator('.pix-qr-svg')
+    .evaluate((el) => getComputedStyle(el).color);
+  const copyBg = await page
+    .locator('.pix-copy-btn')
+    .evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(qrColor).toBe(copyBg);
   await expect(page.locator('.pix-details')).toContainText('Anjos do Bem · C6 Bank');
   await expect(page.locator('.pix-details')).not.toContainText('Mensagem padrão');
   await expect(page.locator('.pix-recipient-sub')).toHaveText('Danuza de Souza Cardoso');
@@ -106,8 +151,17 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   await expect(page.locator('.pix-code')).toContainText('540510.00');
   await expect(page.locator('.pix-code')).toContainText('62070503***');
 
+  const expected10 = (await page.locator('.pix-code').textContent())!.trim();
+  for (const px of [160, 220, 300]) {
+    expect(await decodePixQrAtSize(page, px)).toBe(expected10);
+  }
+
   await page.getByRole('button', { name: 'R$ 50' }).click();
   await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
   await page.getByRole('button', { name: 'Doar com Pix' }).click();
   await expect(page.locator('.pix-code')).toContainText('540550.00');
+  const expected50 = (await page.locator('.pix-code').textContent())!.trim();
+  for (const px of [160, 220, 300]) {
+    expect(await decodePixQrAtSize(page, px)).toBe(expected50);
+  }
 });
