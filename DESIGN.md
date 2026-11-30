@@ -210,3 +210,7 @@ A visible mobile menu button discloses section links, closes after selection and
 ## Distinctive Christmas opening
 
 The current opening uses a warm-white header/hero, evergreen human headline, red campaign title, gold action and a real community photograph. The brand artwork appears once in the header. The former dark hero, repeated large logo, photographic ribbon and scattered snowflakes are retired. About uses the toy collection photograph, preserving prior-event provenance. Three hanging red/gold/green ornaments supply the Christmas motion beside the hero photo, with a compact mobile layout. A localized pause/resume control, offscreen/document-hidden pause and a static reduced-motion state are required. See docs/christmas-motion.md for the motion budget.
+
+## Care-first donation narrative
+
+The latest direction centers children and child–volunteer interaction, with warm cream (#fff7e9) and warm gallery paper (#f7ead8). The first image is a real volunteer–child moment, not a posed adult group. The sequence is invitation, photographic moments with children, verified institutional story, giving and FAQ. Image captions retain the prior Children’s Day context. Donation actions sit both in the opening and beside the photographs. The Christmas identity, localized logo and accessible ornaments remain. Do not invent hardship narratives, individual biographies, quotes, impact equivalents or totals.
