@@ -4,6 +4,7 @@ test('defaults to English and blocks checkout', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/en/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Christmas');
+  await expect(page.locator('#amount')).toHaveValue('10');
   await expect(page.getByRole('button', { name: 'Continue to Nicky' })).toBeDisabled();
 });
 
@@ -82,6 +83,7 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   await expect(page.locator('[role="tab"]')).toHaveCount(0);
 
   await page.goto('/pt-BR');
+  await expect(page.locator('#amount')).toHaveValue('10');
   const cryptoTab = page.getByRole('tab', { name: 'Cripto' });
   const pixTab = page.getByRole('tab', { name: 'Pix' });
   await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
@@ -101,7 +103,7 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   await expect(page.locator('.pix-code')).toContainText('c365d425-8dc2-45a1-9acf-e5b0c63b6e37');
   await expect(page.locator('.pix-code')).toContainText('Natal Brinquedos Anjos do Bem 2026');
   await expect(page.locator('.pix-code')).toContainText('ANJOS DO BEM');
-  await expect(page.locator('.pix-code')).toContainText('540520.00');
+  await expect(page.locator('.pix-code')).toContainText('540510.00');
   await expect(page.locator('.pix-code')).toContainText('62070503***');
 
   await page.getByRole('button', { name: 'R$ 50' }).click();

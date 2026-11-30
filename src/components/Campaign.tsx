@@ -43,7 +43,7 @@ export default function Campaign({
   const presetLabel = (n: number) => (isPt ? `R$ ${n}` : `USD ${n}`);
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [amount, setAmount] = useState('20');
+  const [amount, setAmount] = useState('10');
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState('');
   const [payMethod, setPayMethod] = useState<'pix' | 'crypto'>('crypto');
@@ -804,7 +804,17 @@ export default function Campaign({
             </details>
           </div>
 
-          <p className="footer-copy">© 2026 Anjos do Bem</p>
+          <div className="footer-meta">
+            <p className="footer-copy">© 2026 Anjos do Bem</p>
+            <Image
+              className="footer-logo"
+              src={brand.logo}
+              alt={brand.name}
+              width={120}
+              height={120}
+              loading="eager"
+            />
+          </div>
         </div>
       </footer>
     </>
