@@ -5,3 +5,5 @@ Institutional facts and the location were supplied by the requester. The 22 JPEG
 Anonymous browser check of the official Instagram embed on 2026-11-29: Instagram displayed that the link may be broken or the post removed; no playable video appeared. The available browser session was not independently verified as incognito; mobile was not separately checked.
 
 The Anjos do Bem logo was supplied directly by the requester on 2026-11-29 for use on the site. The published WebP is an optimized derivative.
+
+Latest requester decision: omit the Instagram video for now. Keep the supplied post as a direct Instagram link. Anonymous official embed rechecked: Instagram still reports a broken link or removed post. Bricolage Grotesque is self-hosted under the SIL Open Font License in public/fonts/OFL.txt; source: Google Fonts repository.

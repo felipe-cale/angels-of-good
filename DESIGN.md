@@ -1,3 +1,5 @@
 # Design
 
-The campaign opening takes inspiration from San Pedro's direct title, dark green field, clear call to action and photographic strip, with the actual Anjos do Bem logo supplied by the requester. The campaign combines a bold sans-serif headline with editorial serif section headings, evergreen, warm ivory, red and gold. All photographs document the previous Children's Day event, explicitly captioned. Use responsive layouts, clear focus, reduced motion and an unambiguous test-recipient notice. No fabricated metrics, testimonials, or simulated documentary imagery.
+Dark evergreen campaign opening and header, self-hosted Bricolage Grotesque typography, warm gold primary action, an approved Anjos do Bem logo and authentic event photographs. The reference is San Pedro’s hierarchy and visual cohesion, not its institutional claims. At desktop the campaign title, purpose and donation CTA must fit the first viewport. Mobile preserves readable type and a horizontal photographic ribbon.
+
+The community section pairs factual institutional copy with a real group photo. Giving controls form one clear light surface on evergreen. Instagram is linked visibly in header and footer. The requester deferred video; no broken player is shown. The favicon uses the supplied logo.
