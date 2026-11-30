@@ -14,13 +14,19 @@ import {
   Sparkles,
   ShieldCheck,
   Plus,
+  Copy,
+  Check,
+  QrCode,
+  Coins,
 } from 'lucide-react';
 import { copy, type Locale } from '@/lib/copy';
 import { checkoutUrl, parseAmount, presets } from '@/lib/donation';
+import { PIX_CONFIG, buildPixPayload, formatBrl } from '@/lib/pix';
 import { brandFor } from '@/lib/brand';
 import InstagramIcon from './InstagramIcon';
 import ChristmasSnowfall from './ChristmasSnowfall';
 import RioPostcardMap from './RioPostcardMap';
+import PixQrCode from './PixQrCode';
 
 const INSTAGRAM_URL =
   'https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/';
@@ -34,10 +40,18 @@ export default function Campaign({
   t: (typeof copy)[Locale];
 }) {
   const brand = brandFor(locale);
+  const isPt = locale === 'pt-BR';
+  const currencyLabel = isPt ? 'BRL' : 'USD';
+  const currencyPrefix = isPt ? 'R$' : '$';
+  const presetLabel = (n: number) => (isPt ? `R$ ${n}` : `USD ${n}`);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [amount, setAmount] = useState('20');
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState('');
+  const [payMethod, setPayMethod] = useState<'pix' | 'crypto'>('pix');
+  const [pixCents, setPixCents] = useState<number | null>(null);
+  const [pixCopyStatus, setPixCopyStatus] = useState<'code' | 'key' | ''>('');
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,7 +63,23 @@ export default function Campaign({
   const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || 'NS66C';
   const enabled = process.env.NEXT_PUBLIC_DONATIONS_ENABLED === 'true';
   const allowReference = process.env.NEXT_PUBLIC_ALLOW_REFERENCE_TEST === 'true';
-  const available = !!checkoutUrl(2000, recipient, enabled, allowReference);
+  const settlementAsset = isPt ? 'BRL.BRL' : 'USD';
+  const available = !!checkoutUrl(2000, recipient, enabled, allowReference, settlementAsset);
+  const activeMethod = isPt ? payMethod : 'crypto';
+  const pixPayload = isPt && pixCents !== null ? buildPixPayload(pixCents) : null;
+
+  function updateAmount(next: string) {
+    setAmount(next);
+    setError(false);
+    setPixCents(null);
+    setPixCopyStatus('');
+  }
+
+  function switchPayMethod(next: 'pix' | 'crypto') {
+    setPayMethod(next);
+    setError(false);
+    setPixCopyStatus('');
+  }
 
   function go() {
     const cents = parseAmount(amount, locale);
@@ -57,8 +87,29 @@ export default function Campaign({
       setError(true);
       return;
     }
-    const url = checkoutUrl(cents, recipient, enabled, allowReference);
+    const url = checkoutUrl(cents, recipient, enabled, allowReference, settlementAsset);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function generatePix() {
+    const cents = parseAmount(amount, locale);
+    if (!cents) {
+      setError(true);
+      setPixCents(null);
+      return;
+    }
+    setError(false);
+    setPixCents(cents);
+    setPixCopyStatus('');
+  }
+
+  async function copyPixText(value: string, kind: 'code' | 'key') {
+    try {
+      await navigator.clipboard.writeText(value);
+      setPixCopyStatus(kind);
+    } catch {
+      setPixCopyStatus('');
+    }
   }
 
   async function share() {
@@ -533,70 +584,199 @@ export default function Campaign({
             </div>
 
             <div className="donation">
-              {available && recipient.toUpperCase() === 'NS66C' && (
-                <p className="test-notice" role="status">
-                  {t.testNotice}
-                </p>
-              )}
-
-              {!available && (
-                <p className="unavailable-notice" role="status">
-                  {t.disabled}
-                </p>
-              )}
-
-              <div className="presets" role="group" aria-label="USD">
-                <span className="sr">USD</span>
-                {presets.map((n) => (
+              {isPt && (
+                <div
+                  className="pay-tabs"
+                  role="tablist"
+                  aria-label={t.payTabsLabel}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      switchPayMethod(payMethod === 'pix' ? 'crypto' : 'pix');
+                    }
+                  }}
+                >
                   <button
                     type="button"
-                    key={n}
-                    onClick={() => {
-                      setAmount(String(n));
-                      setError(false);
-                    }}
-                    aria-pressed={amount === String(n)}
+                    role="tab"
+                    id="tab-pix"
+                    aria-selected={payMethod === 'pix'}
+                    aria-controls="panel-donation"
+                    onClick={() => switchPayMethod('pix')}
                   >
-                    USD {n}
+                    <QrCode size={16} aria-hidden="true" />
+                    <span>{t.tabPix}</span>
                   </button>
-                ))}
-              </div>
-
-              <label htmlFor="amount">{t.other}</label>
-              <div className="amount-row">
-                <span aria-hidden="true">$</span>
-                <input
-                  id="amount"
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(e) => {
-                    setAmount(e.target.value);
-                    setError(false);
-                  }}
-                  aria-invalid={error}
-                  aria-describedby={error ? 'amount-error' : undefined}
-                />
-              </div>
-
-              {error && (
-                <p id="amount-error" role="alert">
-                  {t.error}
-                </p>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-crypto"
+                    aria-selected={payMethod === 'crypto'}
+                    aria-controls="panel-donation"
+                    onClick={() => switchPayMethod('crypto')}
+                  >
+                    <Coins size={16} aria-hidden="true" />
+                    <span>{t.tabCrypto}</span>
+                  </button>
+                </div>
               )}
 
-              <button
-                className="button gold donate-button"
-                onClick={go}
-                disabled={!available}
+              <div
+                id="panel-donation"
+                role={isPt ? 'tabpanel' : undefined}
+                aria-labelledby={
+                  isPt ? (payMethod === 'pix' ? 'tab-pix' : 'tab-crypto') : undefined
+                }
               >
-                <span>{t.continue}</span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
+                {activeMethod === 'crypto' &&
+                  available &&
+                  recipient.toUpperCase() === 'NS66C' && (
+                    <p className="test-notice" role="status">
+                      {t.testNotice}
+                    </p>
+                  )}
 
-              <p className="checkout-reassurance">
-                <ShieldCheck size={15} aria-hidden="true" />
-                <span>{t.checkoutTrustNote}</span>
-              </p>
+                {activeMethod === 'crypto' && !available && (
+                  <p className="unavailable-notice" role="status">
+                    {t.disabled}
+                  </p>
+                )}
+
+                <div className="presets" role="group" aria-label={currencyLabel}>
+                  <span className="sr">{currencyLabel}</span>
+                  {presets.map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      onClick={() => updateAmount(String(n))}
+                      aria-pressed={amount === String(n)}
+                    >
+                      {presetLabel(n)}
+                    </button>
+                  ))}
+                </div>
+
+                <label htmlFor="amount">{t.other}</label>
+                <div className="amount-row">
+                  <span aria-hidden="true">{currencyPrefix}</span>
+                  <input
+                    id="amount"
+                    inputMode="decimal"
+                    value={amount}
+                    onChange={(e) => updateAmount(e.target.value)}
+                    aria-invalid={error}
+                    aria-describedby={error ? 'amount-error' : undefined}
+                  />
+                </div>
+
+                {error && (
+                  <p id="amount-error" role="alert">
+                    {t.error}
+                  </p>
+                )}
+
+                {activeMethod === 'pix' ? (
+                  <>
+                    <button
+                      type="button"
+                      className="button gold donate-button"
+                      onClick={generatePix}
+                    >
+                      <span>{t.pixCta}</span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </button>
+
+                    {pixPayload && pixCents !== null && (
+                      <div className="pix-result" role="region" aria-live="polite">
+                        <div className="pix-result-head">
+                          <strong>{t.pixTitle}</strong>
+                          <span className="pix-amount-badge">{formatBrl(pixCents)}</span>
+                        </div>
+
+                        <div className="pix-qr-box">
+                          <PixQrCode
+                            payload={pixPayload}
+                            label={`${t.pixQrAlt} ${formatBrl(pixCents)}`}
+                          />
+                        </div>
+
+                        <dl className="pix-details">
+                          <div>
+                            <dt>{t.pixRecipientLabel}</dt>
+                            <dd>Anjos do Bem · {PIX_CONFIG.bank}</dd>
+                          </div>
+                          <div>
+                            <dt>{t.pixMessageLabel}</dt>
+                            <dd>{PIX_CONFIG.message}</dd>
+                          </div>
+                        </dl>
+
+                        <div className="pix-code-block">
+                          <span className="pix-field-label">{t.pixCodeLabel}</span>
+                          <code className="pix-code">{pixPayload}</code>
+                          <button
+                            type="button"
+                            className="pix-copy-btn"
+                            onClick={() => copyPixText(pixPayload, 'code')}
+                          >
+                            {pixCopyStatus === 'code' ? (
+                              <Check size={16} aria-hidden="true" />
+                            ) : (
+                              <Copy size={16} aria-hidden="true" />
+                            )}
+                            <span>
+                              {pixCopyStatus === 'code' ? t.pixCodeCopied : t.pixCopyCode}
+                            </span>
+                          </button>
+                        </div>
+
+                        <div className="pix-key-row">
+                          <div className="pix-key-info">
+                            <span className="pix-field-label">{t.pixKeyLabel}</span>
+                            <code>{PIX_CONFIG.key}</code>
+                          </div>
+                          <button
+                            type="button"
+                            className="pix-key-btn"
+                            onClick={() => copyPixText(PIX_CONFIG.key, 'key')}
+                          >
+                            {pixCopyStatus === 'key' ? (
+                              <Check size={14} aria-hidden="true" />
+                            ) : (
+                              <Copy size={14} aria-hidden="true" />
+                            )}
+                            <span>
+                              {pixCopyStatus === 'key' ? t.pixKeyCopied : t.pixCopyKey}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    <p className="checkout-reassurance">
+                      <ShieldCheck size={15} aria-hidden="true" />
+                      <span>{t.pixReassurance}</span>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="button gold donate-button"
+                      onClick={go}
+                      disabled={!available}
+                    >
+                      <span>{t.continue}</span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </button>
+
+                    <p className="checkout-reassurance">
+                      <ShieldCheck size={15} aria-hidden="true" />
+                      <span>{t.checkoutTrustNote}</span>
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -641,11 +821,7 @@ export default function Campaign({
               <InstagramIcon />
               <span>Instagram · Danuza Souza</span>
             </a>
-            <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
               {t.social} ↗
             </a>
             <button type="button" onClick={share}>

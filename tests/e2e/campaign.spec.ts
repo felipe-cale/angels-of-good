@@ -1,9 +1,102 @@
-import {test,expect} from '@playwright/test';
-test('defaults to English and blocks checkout',async({page})=>{await page.goto('/');await expect(page).toHaveURL(/\/en/);await expect(page.getByRole('heading',{level:1})).toContainText('Christmas');await expect(page.getByRole('button',{name:'Continue to Nicky'})).toBeDisabled()});
-test('language preference and amount survive navigation',async({page})=>{await page.goto('/en');await page.locator('#amount').fill('75');await page.getByLabel('Language').selectOption('pt-BR');await expect(page).toHaveURL(/pt-BR/);await expect(page.locator('#amount')).toHaveValue('75');await page.goto('/');await expect(page).toHaveURL(/pt-BR/);await page.getByLabel('Idioma').selectOption('es');await expect(page.getByRole('heading',{level:1})).toContainText('Navidad')});
+import { test, expect } from '@playwright/test';
 
-test('brand assets and Instagram links are available',async({page,request})=>{await page.goto('/en');await expect(page.locator('footer a[href*="instagram.com"]')).toBeVisible();expect((await request.get('/favicon.ico')).status()).toBe(200);await expect(page.locator('iframe[src*="instagram.com"]')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)});
+test('defaults to English and blocks checkout', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/en/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Christmas');
+  await expect(page.getByRole('button', { name: 'Continue to Nicky' })).toBeDisabled();
+});
 
-test('localized artwork and mobile section navigation',async({page})=>{await page.goto('/en');await expect(page.locator('.brand-logo')).toHaveAttribute('src',/logo-en/);await page.getByLabel('Language').selectOption('pt-BR');await expect(page).toHaveURL(/pt-BR/);await page.waitForLoadState('networkidle');await expect(page.locator('.brand-logo')).toHaveAttribute('src',/logo-pt/);if(page.viewportSize()!.width<=800){await page.getByRole('button',{name:'Menu de navegação'}).click();await expect(page.locator('#mobile-navigation')).toBeVisible();await page.locator('#mobile-navigation a[href="#moments"]').click();await expect(page.locator('#mobile-navigation')).toBeHidden()}await page.getByLabel('Idioma').selectOption('es');await expect(page).toHaveURL(/\/es/);await page.waitForLoadState('networkidle');await expect(page.locator('.brand-logo')).toHaveAttribute('src',/logo-en/)});
-test('amount field has a unified focus indicator',async({page})=>{await page.goto('/en');await page.locator('#amount').focus();await expect(page.locator('.amount-row')).toHaveCSS('outline-style','solid');await expect(page.locator('#amount')).toHaveCSS('outline-style','none')});
-test('snowfall has no control, stops offscreen and respects reduced motion',async({page})=>{await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/en');await expect(page.locator('.hero img[src*="logo-"]')).toHaveCount(0);await expect(page.locator('.motion-toggle')).toHaveCount(0);await expect(page.locator('.snowfall')).toHaveAttribute('data-motion','running');const flake=page.locator('.snow-lane').first();const initial=await flake.evaluate(e=>getComputedStyle(e).transform);await expect.poll(()=>flake.evaluate(e=>getComputedStyle(e).transform)).not.toBe(initial);await page.locator('#give').scrollIntoViewIfNeeded();await expect(page.locator('.snowfall')).toHaveAttribute('data-motion','paused');await page.emulateMedia({reducedMotion:'reduce'});await expect(flake).toHaveCSS('animation-name','none')});
+test('language preference and amount survive navigation', async ({ page }) => {
+  await page.goto('/en');
+  await page.locator('#amount').fill('75');
+  await page.getByLabel('Language').selectOption('pt-BR');
+  await expect(page).toHaveURL(/pt-BR/);
+  await expect(page.locator('#amount')).toHaveValue('75');
+  await page.goto('/');
+  await expect(page).toHaveURL(/pt-BR/);
+  await page.getByLabel('Idioma').selectOption('es');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Navidad');
+});
+
+test('brand assets and Instagram links are available', async ({ page, request }) => {
+  await page.goto('/en');
+  await expect(page.locator('footer a[href*="instagram.com"]')).toBeVisible();
+  expect((await request.get('/favicon.ico')).status()).toBe(200);
+  await expect(page.locator('iframe[src*="instagram.com"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('localized artwork and mobile section navigation', async ({ page }) => {
+  await page.goto('/en');
+  await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-en/);
+  await page.getByLabel('Language').selectOption('pt-BR');
+  await expect(page).toHaveURL(/pt-BR/);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-pt/);
+  if (page.viewportSize()!.width <= 800) {
+    await page.getByRole('button', { name: 'Menu de navegação' }).click();
+    await expect(page.locator('#mobile-navigation')).toBeVisible();
+    await page.locator('#mobile-navigation a[href="#moments"]').click();
+    await expect(page.locator('#mobile-navigation')).toBeHidden();
+  }
+  await page.getByLabel('Idioma').selectOption('es');
+  await expect(page).toHaveURL(/\/es/);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.brand-logo')).toHaveAttribute('src', /logo-en/);
+});
+
+test('amount field has a unified focus indicator', async ({ page }) => {
+  await page.goto('/en');
+  await page.locator('#amount').focus();
+  await expect(page.locator('.amount-row')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('#amount')).toHaveCSS('outline-style', 'none');
+});
+
+test('snowfall has no control, stops offscreen and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/en');
+  await expect(page.locator('.hero img[src*="logo-"]')).toHaveCount(0);
+  await expect(page.locator('.motion-toggle')).toHaveCount(0);
+  await expect(page.locator('.snowfall')).toHaveAttribute('data-motion', 'running');
+  const flake = page.locator('.snow-lane').first();
+  const initial = await flake.evaluate((e) => getComputedStyle(e).transform);
+  await expect.poll(() => flake.evaluate((e) => getComputedStyle(e).transform)).not.toBe(initial);
+  await page.locator('#give').scrollIntoViewIfNeeded();
+  await expect(page.locator('.snowfall')).toHaveAttribute('data-motion', 'paused');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(flake).toHaveCSS('animation-name', 'none');
+});
+
+test('pt-BR prioritizes Pix QR/Copy-Paste alongside Crypto tabs while en/es stay crypto-only', async ({
+  page,
+}) => {
+  await page.goto('/en');
+  await expect(page.locator('[role="tab"]')).toHaveCount(0);
+
+  await page.goto('/es');
+  await expect(page.locator('[role="tab"]')).toHaveCount(0);
+
+  await page.goto('/pt-BR');
+  const pixTab = page.getByRole('tab', { name: 'Pix' });
+  const cryptoTab = page.getByRole('tab', { name: 'Cripto' });
+  await expect(pixTab).toHaveAttribute('aria-selected', 'true');
+  await expect(cryptoTab).toHaveAttribute('aria-selected', 'false');
+  await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Doar com Pix' }).click();
+  await expect(page.locator('.pix-qr-svg')).toBeVisible();
+  await expect(page.locator('.pix-code')).toContainText('c365d425-8dc2-45a1-9acf-e5b0c63b6e37');
+  await expect(page.locator('.pix-code')).toContainText('ANJOS DO BEM');
+  await expect(page.locator('.pix-code')).toContainText('540520.00');
+  await expect(page.locator('.pix-code')).toContainText('62070503***');
+
+  await page.getByRole('button', { name: 'R$ 50' }).click();
+  await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Doar com Pix' }).click();
+  await expect(page.locator('.pix-code')).toContainText('540550.00');
+
+  await cryptoTab.click();
+  await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('button', { name: 'Continuar para a Nicky' })).toBeDisabled();
+});
