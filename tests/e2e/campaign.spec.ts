@@ -193,3 +193,47 @@ test('clears legacy donationAmount=20 and keeps mobile header menu and right-ali
   expect(logoBox!.x).toBeGreaterThan(copyBox!.x);
   expect(logoBox!.x + logoBox!.width).toBeLessThanOrEqual(360);
 });
+
+test('exposes Open Graph and Twitter card metadata with logo preview images under 300 KB', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/pt-BR');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'pt_BR');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    /Anjos do Bem/
+  );
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+    'content',
+    /Zona Oeste do Rio/
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://angels-of-good.vercel.app/images/og-logo-pt.jpg'
+  );
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '800');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '800');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image'
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    'content',
+    'https://angels-of-good.vercel.app/images/og-logo-pt.jpg'
+  );
+
+  await page.goto('/en');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://angels-of-good.vercel.app/images/og-logo-en.jpg'
+  );
+
+  for (const path of ['/images/og-logo-pt.jpg', '/images/og-logo-en.jpg']) {
+    const res = await request.get(path);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/jpeg');
+    expect((await res.body()).length).toBeLessThan(300_000);
+  }
+});
