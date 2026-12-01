@@ -237,3 +237,65 @@ test('exposes Open Graph and Twitter card metadata with logo preview images unde
     expect((await res.body()).length).toBeLessThan(300_000);
   }
 });
+
+test('actions archive renders all 8 localized Instagram links in order without overflow', async ({
+  page,
+}) => {
+  const expectedUrls = [
+    'https://www.instagram.com/stories/highlights/18029428231735848/',
+    'https://www.instagram.com/stories/highlights/17963033099671536/',
+    'https://www.instagram.com/stories/highlights/18025922164677918/',
+    'https://www.instagram.com/stories/highlights/18042042103529362/',
+    'https://www.instagram.com/stories/highlights/18326277640190972/',
+    'https://www.instagram.com/stories/highlights/18053847358954109/',
+    'https://www.instagram.com/stories/highlights/18055915535540183/',
+    'https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/',
+  ];
+  const expectedLabels = {
+    '/pt-BR': [
+      'Natal 2022',
+      'Páscoa 2023',
+      'Dia das Crianças 2023',
+      'Natal 2023',
+      'Páscoa 2024',
+      'Páscoa 2025',
+      'Dia das Crianças 2025',
+      'Dia das Crianças 2026',
+    ],
+    '/en': [
+      'Christmas 2022',
+      'Easter 2023',
+      'Children’s Day 2023',
+      'Christmas 2023',
+      'Easter 2024',
+      'Easter 2025',
+      'Children’s Day 2025',
+      'Children’s Day 2026',
+    ],
+    '/es': [
+      'Navidad 2022',
+      'Pascua 2023',
+      'Día del Niño 2023',
+      'Navidad 2023',
+      'Pascua 2024',
+      'Pascua 2025',
+      'Día del Niño 2025',
+      'Día del Niño 2026',
+    ],
+  } as const;
+
+  for (const [route, labels] of Object.entries(expectedLabels)) {
+    await page.goto(route);
+    const links = page.locator('#about .action-archive-link');
+    await expect(links).toHaveCount(8);
+    for (let i = 0; i < 8; i++) {
+      const link = links.nth(i);
+      await expect(link).toHaveAttribute('href', expectedUrls[i]);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toContainText(labels[i]);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true
+    );
+  }
+});

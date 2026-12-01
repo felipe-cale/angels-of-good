@@ -79,6 +79,18 @@ export const copy = {
     videoBody:
       'A post from organizer Danuza Souza’s personal Instagram profile may be available through Instagram.',
     watch: 'View the Instagram post',
+    actionsTitle: 'Past actions on Instagram',
+    actionsSubtitle: 'Browse highlights and posts from community campaigns since 2022.',
+    actionLinks: [
+      'Christmas 2022',
+      'Easter 2023',
+      'Children’s Day 2023',
+      'Christmas 2023',
+      'Easter 2024',
+      'Easter 2025',
+      'Children’s Day 2025',
+      'Children’s Day 2026',
+    ],
     donate: 'Be part of a child’s Christmas.',
     donateBody:
       'Choose an amount in US dollars. Nicky opens a secure external cryptocurrency-only checkout in a new tab, where you choose an accepted coin.',
@@ -210,6 +222,18 @@ export const copy = {
     videoBody:
       'Uma publicação do perfil pessoal da organizadora Danuza Souza pode estar disponível no Instagram.',
     watch: 'Ver publicação no Instagram',
+    actionsTitle: 'Ações anteriores no Instagram',
+    actionsSubtitle: 'Acompanhe os registros das campanhas realizadas pela comunidade desde 2022.',
+    actionLinks: [
+      'Natal 2022',
+      'Páscoa 2023',
+      'Dia das Crianças 2023',
+      'Natal 2023',
+      'Páscoa 2024',
+      'Páscoa 2025',
+      'Dia das Crianças 2025',
+      'Dia das Crianças 2026',
+    ],
     donate: 'Faça parte do Natal de uma criança.',
     donateBody:
       'Escolha um valor em reais e doe direto por Pix (QR Code ou Copia e Cola) ou em criptomoedas via checkout externo da Nicky.',
@@ -342,6 +366,18 @@ export const copy = {
     videoBody:
       'Una publicación del perfil personal de la organizadora Danuza Souza puede estar disponible en Instagram.',
     watch: 'Ver publicación en Instagram',
+    actionsTitle: 'Acciones anteriores en Instagram',
+    actionsSubtitle: 'Explora recuerdos de las campañas realizadas por la comunidad desde 2022.',
+    actionLinks: [
+      'Navidad 2022',
+      'Pascua 2023',
+      'Día del Niño 2023',
+      'Navidad 2023',
+      'Pascua 2024',
+      'Pascua 2025',
+      'Día del Niño 2025',
+      'Día del Niño 2026',
+    ],
     donate: 'Sé parte de la Navidad de un niño.',
     donateBody:
       'Elige un importe en dólares estadounidenses. Nicky abre un pago externo exclusivo en criptomonedas en una nueva pestaña.',

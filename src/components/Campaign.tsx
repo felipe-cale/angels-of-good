@@ -28,6 +28,16 @@ import LanguageSwitcher from './LanguageSwitcher';
 const INSTAGRAM_URL =
   'https://www.instagram.com/p/DQhYkhhifuOROvxkGVwLmExUSO-hMKq8MbKroU0/';
 const FACEBOOK_URL = 'https://www.facebook.com/projetocompartilharsorrisos/';
+const ACTION_ARCHIVE_URLS = [
+  'https://www.instagram.com/stories/highlights/18029428231735848/',
+  'https://www.instagram.com/stories/highlights/17963033099671536/',
+  'https://www.instagram.com/stories/highlights/18025922164677918/',
+  'https://www.instagram.com/stories/highlights/18042042103529362/',
+  'https://www.instagram.com/stories/highlights/18326277640190972/',
+  'https://www.instagram.com/stories/highlights/18053847358954109/',
+  'https://www.instagram.com/stories/highlights/18055915535540183/',
+  INSTAGRAM_URL,
+] as const;
 
 export default function Campaign({
   locale,
@@ -453,15 +463,31 @@ export default function Campaign({
                 ))}
               </ul>
 
-              <a
-                className="story-link"
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <InstagramIcon />
-                <span>{t.watch} ↗</span>
-              </a>
+              <div className="actions-archive">
+                <h3>
+                  <InstagramIcon />
+                  <span>{t.actionsTitle}</span>
+                </h3>
+                <p className="actions-archive-sub">{t.actionsSubtitle}</p>
+                <ul className="actions-archive-grid">
+                  {ACTION_ARCHIVE_URLS.map((href, index) => (
+                    <li key={href}>
+                      <a
+                        className="action-archive-link"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <InstagramIcon />
+                        <span>{t.actionLinks[index]}</span>
+                        <span className="action-archive-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="about-media">
