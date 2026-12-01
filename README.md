@@ -8,7 +8,7 @@ Use Node 22.13+ or 24 and npm. Run `npm ci`, `npm run dev`. Checks: `npm run lin
 
 ## Payment configuration
 
-**Temporary testing configuration:** at the requester's explicit direction, production may temporarily point to San Pedro recipient `NS66C`. A completed payment goes to San Pedro, not Anjos do Bem. Do not promote the campaign until the correct recipient is configured and verified. Set `NEXT_PUBLIC_NICKY_RECIPIENT_ID`, `NEXT_PUBLIC_DONATIONS_ENABLED`, and the explicit `NEXT_PUBLIC_ALLOW_REFERENCE_TEST` in the production environment. Replace the recipient and redeploy after verifying it. See [payment integration](docs/payment-integration.md) and [reverse engineering](docs/reverse-engineering.md).
+Production points to the authorized Anjos do Bem Nicky recipient `0GFV1` with `NEXT_PUBLIC_NICKY_RECIPIENT_ID=0GFV1`, `NEXT_PUBLIC_DONATIONS_ENABLED=true`, and `NEXT_PUBLIC_ALLOW_REFERENCE_TEST=false`. The temporary San Pedro reference recipient `NS66C` remains blocked by default in `src/lib/donation.ts`, and local/preview builds keep donations disabled by default. See [payment integration](docs/payment-integration.md) and [reverse engineering](docs/reverse-engineering.md).
 
 ## Content and rights
 

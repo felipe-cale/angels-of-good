@@ -66,7 +66,7 @@ export default function Campaign({
     }
   }, [locale]);
 
-  const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || 'NS66C';
+  const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || '0GFV1';
   const enabled = process.env.NEXT_PUBLIC_DONATIONS_ENABLED === 'true';
   const allowReference = process.env.NEXT_PUBLIC_ALLOW_REFERENCE_TEST === 'true';
   const settlementAsset = isPt ? 'BRL.BRL' : 'USD';
