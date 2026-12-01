@@ -102,7 +102,7 @@ export const copy = {
     trustPayValue: 'Cryptocurrency-only checkout in USD processed externally by Nicky in a new tab.',
     trustVerifyLabel: 'Verify & follow updates',
     trustVerifyInstagram: 'Instagram · Danuza Souza',
-    trustVerifyFacebook: 'Facebook · Projeto Compartilhar Sorrisos',
+    trustVerifyFacebook: 'Facebook · Projeto Anjos do Bem',
     checkoutTrustNote: 'Opens Nicky crypto checkout in a new tab · No personal or payment data stored here',
     payTabsLabel: 'Payment method',
     tabPix: 'Pix',
@@ -246,7 +246,7 @@ export const copy = {
       'Pix direto para a conta C6 Bank da campanha ou checkout externo em criptomoedas em reais (BRL) pela Nicky.',
     trustVerifyLabel: 'Verificar e acompanhar',
     trustVerifyInstagram: 'Instagram · Danuza Souza',
-    trustVerifyFacebook: 'Facebook · Projeto Compartilhar Sorrisos',
+    trustVerifyFacebook: 'Facebook · Projeto Anjos do Bem',
     checkoutTrustNote:
       'Abre o checkout cripto da Nicky (BRL) em nova aba · Nenhum dado pessoal ou de pagamento fica aqui',
     payTabsLabel: 'Forma de doação',
@@ -389,7 +389,7 @@ export const copy = {
     trustPayValue: 'Pago externo exclusivo en criptomonedas (USD) procesado por Nicky en otra pestaña.',
     trustVerifyLabel: 'Verificar y seguir',
     trustVerifyInstagram: 'Instagram · Danuza Souza',
-    trustVerifyFacebook: 'Facebook · Projeto Compartilhar Sorrisos',
+    trustVerifyFacebook: 'Facebook · Projeto Anjos do Bem',
     checkoutTrustNote:
       'Abre el pago cripto de Nicky en nueva pestaña · Sin datos personales ni de pago aquí',
     payTabsLabel: 'Método de pago',
