@@ -69,7 +69,7 @@ export default function Campaign({
   const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || '0GFV1';
   const enabled = process.env.NEXT_PUBLIC_DONATIONS_ENABLED === 'true';
   const allowReference = process.env.NEXT_PUBLIC_ALLOW_REFERENCE_TEST === 'true';
-  const settlementAsset = isPt ? 'BRL.BRL' : 'USD';
+  const settlementAsset = isPt ? 'BRL' : 'USD';
   const available = !!checkoutUrl(2000, recipient, enabled, allowReference, settlementAsset);
   const activeMethod = isPt ? payMethod : 'crypto';
   const pixPayload = isPt && pixCents !== null ? buildPixPayload(pixCents) : null;

@@ -17,7 +17,7 @@ describe('donation safety', () => {
     expect(checkoutUrl(1000, 'evil.com/path', true)).toBeNull();
   });
 
-  it('builds observed URL for each preset and supports BRL.BRL settlement asset', () => {
+  it('builds observed URL for each preset and supports BRL settlement asset', () => {
     for (const p of presets) {
       const u = new URL(checkoutUrl(p * 100, '0GFV1', true)!);
       expect(u.hostname).toBe('pay.nicky.me');
@@ -26,9 +26,9 @@ describe('donation safety', () => {
       expect(u.searchParams.get('settlementAsset')).toBe('USD');
       expect(u.searchParams.get('reference')).toBe('Christmas Toy Campaign 2026');
     }
-    const brl = new URL(checkoutUrl(1000, '0GFV1', true, false, 'BRL.BRL')!);
+    const brl = new URL(checkoutUrl(1000, '0GFV1', true, false, 'BRL')!);
     expect(brl.pathname).toBe('/payment-order/0GFV1');
-    expect(brl.searchParams.get('settlementAsset')).toBe('BRL.BRL');
+    expect(brl.searchParams.get('settlementAsset')).toBe('BRL');
     expect(brl.searchParams.get('amount')).toBe('10');
   });
 });

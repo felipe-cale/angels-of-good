@@ -1,6 +1,6 @@
 export const presets = [10, 20, 50, 100] as const;
 
-export type SettlementAsset = 'USD' | 'BRL.BRL';
+export type SettlementAsset = 'USD' | 'BRL';
 
 export function parseAmount(raw: string, locale: string): number | null {
   const value = raw.trim();
