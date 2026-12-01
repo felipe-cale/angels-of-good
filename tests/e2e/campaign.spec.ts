@@ -165,3 +165,31 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
     expect(await decodePixQrAtSize(page, px)).toBe(expected50);
   }
 });
+
+test('clears legacy donationAmount=20 and keeps mobile header menu and right-aligned footer logo inside 360px viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => {
+    if (!window.sessionStorage.getItem('__legacySeeded')) {
+      window.sessionStorage.setItem('donationAmount', '20');
+      window.sessionStorage.setItem('__legacySeeded', '1');
+    }
+  });
+
+  await page.goto('/pt-BR');
+  await expect(page.locator('#amount')).toHaveValue('10');
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('donationAmount'))).toBeNull();
+
+  const toggleBox = await page.locator('.menu-toggle').boundingBox();
+  expect(toggleBox).not.toBeNull();
+  expect(toggleBox!.x).toBeGreaterThanOrEqual(0);
+  expect(toggleBox!.x + toggleBox!.width).toBeLessThanOrEqual(360);
+
+  const copyBox = await page.locator('footer').getByText(/©\s*2026/).boundingBox();
+  const logoBox = await page.locator('.footer-logo').boundingBox();
+  expect(copyBox).not.toBeNull();
+  expect(logoBox).not.toBeNull();
+  expect(logoBox!.x).toBeGreaterThan(copyBox!.x);
+  expect(logoBox!.x + logoBox!.width).toBeLessThanOrEqual(360);
+});

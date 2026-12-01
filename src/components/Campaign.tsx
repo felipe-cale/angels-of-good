@@ -44,6 +44,7 @@ export default function Campaign({
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [amount, setAmount] = useState('10');
+  const [amountEdited, setAmountEdited] = useState(false);
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState('');
   const [payMethod, setPayMethod] = useState<'pix' | 'crypto'>('crypto');
@@ -52,9 +53,17 @@ export default function Campaign({
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem('donationAmount');
-    if (saved) setTimeout(() => setAmount(saved), 0);
+    sessionStorage.removeItem('donationAmount');
+    const saved = sessionStorage.getItem('donationAmountV2');
     document.documentElement.lang = locale;
+    if (saved) {
+      const timer = window.setTimeout(() => {
+        sessionStorage.removeItem('donationAmountV2');
+        setAmount(saved);
+        setAmountEdited(true);
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
   }, [locale]);
 
   const recipient = process.env.NEXT_PUBLIC_NICKY_RECIPIENT_ID || 'NS66C';
@@ -67,6 +76,7 @@ export default function Campaign({
 
   function updateAmount(next: string) {
     setAmount(next);
+    setAmountEdited(true);
     setError(false);
     setPixCents(null);
     setPixCopied(false);
@@ -653,6 +663,7 @@ export default function Campaign({
                     inputMode="decimal"
                     value={amount}
                     onChange={(e) => updateAmount(e.target.value)}
+                    data-user-edited={amountEdited ? 'true' : undefined}
                     aria-invalid={error}
                     aria-describedby={error ? 'amount-error' : undefined}
                   />

@@ -21,9 +21,15 @@ function navigateToLocale(nextLocale: Locale) {
     'locale=' +
     encodeURIComponent(nextLocale) +
     '; path=/; max-age=31536000; SameSite=Lax';
+  sessionStorage.removeItem('donationAmount');
   const amountInput = document.getElementById('amount') as HTMLInputElement | null;
-  if (amountInput) {
-    sessionStorage.setItem('donationAmount', amountInput.value);
+  if (
+    amountInput &&
+    (amountInput.dataset.userEdited === 'true' || amountInput.value.trim() !== '10')
+  ) {
+    sessionStorage.setItem('donationAmountV2', amountInput.value);
+  } else {
+    sessionStorage.removeItem('donationAmountV2');
   }
   window.location.href = '/' + nextLocale + window.location.hash;
 }
