@@ -43,7 +43,7 @@ test('defaults to English and blocks checkout', async ({ page }) => {
   await expect(page).toHaveURL(/\/en/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Christmas');
   await expect(page.locator('#amount')).toHaveValue('10');
-  await expect(page.getByRole('button', { name: 'Continue to Nicky' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Pay with Nicky' })).toBeDisabled();
 });
 
 test('language preference and amount survive navigation', async ({ page }) => {
@@ -140,7 +140,14 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   const pixTab = page.getByRole('tab', { name: 'Pix' });
   await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
   await expect(pixTab).toHaveAttribute('aria-selected', 'false');
-  await expect(page.getByRole('button', { name: 'Continuar para a Nicky' })).toBeDisabled();
+  const nickyBtn = page.getByRole('button', { name: 'Pagar com Nicky' });
+  await expect(nickyBtn).toBeDisabled();
+  await expect(nickyBtn).toHaveCSS('background-color', 'rgb(18, 18, 18)');
+  await expect(nickyBtn).toHaveCSS('color', 'rgb(183, 255, 67)');
+  const markLoaded = await nickyBtn
+    .locator('img.nicky-crypto-button__mark')
+    .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+  expect(markLoaded).toBe(true);
 
   await pixTab.click();
   await expect(pixTab).toHaveAttribute('aria-selected', 'true');

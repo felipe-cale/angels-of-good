@@ -1447,6 +1447,219 @@ figure {
   transform: none;
 }
 
+.nicky-crypto-button,
+.nicky-crypto-button * {
+  box-sizing: border-box;
+}
+.nicky-crypto-button {
+  --nicky-bg: #121212;
+  --nicky-fg: #b7ff43;
+  --nicky-border: #121212;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--nicky-border);
+  border-radius: 999px;
+  background: var(--nicky-bg);
+  color: var(--nicky-fg);
+  font: 600 14px/1.2 var(--font-inter, Inter), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+.nicky-crypto-button__mark {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.nicky-crypto-button__label {
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.nicky-crypto-button--with-assets .nicky-crypto-button__label {
+  flex: 1 1 auto;
+}
+.nicky-crypto-button__assets {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+.nicky-crypto-button__asset-slot {
+  position: relative;
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  perspective: 240px;
+}
+.nicky-crypto-button__cycle-item {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  object-fit: contain;
+  backface-visibility: hidden;
+}
+.nicky-crypto-button__cycle-mark {
+  width: 20px;
+  height: 20px;
+}
+.nicky-crypto-button__asset {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #d5d5d5;
+  border-radius: 50%;
+  background: #fff;
+}
+.nicky-crypto-button__cycle-item--outgoing {
+  position: absolute;
+  animation: nicky-crypto-button-flap-out 350ms steps(2, end) both;
+}
+.nicky-crypto-button__cycle-item--incoming {
+  animation: nicky-crypto-button-flap-in 350ms steps(2, end) both;
+}
+.nicky-crypto-button__cycle-item--quick-return {
+  animation-duration: 150ms;
+}
+@keyframes nicky-crypto-button-flap-in {
+  0% {
+    transform: rotateX(-90deg);
+    filter: brightness(0.65);
+    opacity: 0;
+  }
+  50% {
+    transform: rotateX(-90deg);
+    filter: brightness(0.65);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+@keyframes nicky-crypto-button-flap-out {
+  0% {
+    transform: rotateX(0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotateX(90deg);
+    filter: brightness(0.65);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(90deg);
+    filter: brightness(0.65);
+    opacity: 0;
+  }
+}
+.nicky-crypto-button--dark {
+  --nicky-bg: #121212;
+  --nicky-fg: #b7ff43;
+  --nicky-border: #121212;
+}
+.nicky-crypto-button--lime {
+  --nicky-bg: #b7ff43;
+  --nicky-fg: #121212;
+  --nicky-border: #121212;
+}
+.nicky-crypto-button--light {
+  --nicky-bg: #fff;
+  --nicky-fg: #121212;
+  --nicky-border: #121212;
+}
+.nicky-crypto-button--44 {
+  min-height: 44px;
+  padding-inline: 16px;
+}
+.nicky-crypto-button--48 {
+  min-height: 48px;
+  padding-inline: 18px;
+}
+.nicky-crypto-button--56 {
+  min-height: 56px;
+  padding-inline: 22px;
+  font-size: 15px;
+}
+.nicky-crypto-button--56 .nicky-crypto-button__mark {
+  width: 24px;
+  height: 24px;
+}
+.nicky-crypto-button--56 .nicky-crypto-button__asset-slot {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+}
+.nicky-crypto-button--56 .nicky-crypto-button__cycle-mark {
+  width: 24px;
+  height: 24px;
+}
+.nicky-crypto-button--56 .nicky-crypto-button__asset {
+  width: 20px;
+  height: 20px;
+}
+.nicky-crypto-button--container {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.nicky-crypto-button--container .nicky-crypto-button__label {
+  flex: 0 1 auto;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.nicky-crypto-button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--nicky-border), 0 8px 24px rgb(18 18 18 / 16%);
+  transform: translateY(-1px);
+}
+.nicky-crypto-button:focus-visible {
+  outline: 3px solid #121212;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.nicky-crypto-button--dark:focus-visible {
+  outline-color: #b7ff43;
+}
+.nicky-crypto-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+.nicky-crypto-button:disabled,
+.nicky-crypto-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.nicky-crypto-button__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nicky-crypto-button,
+  .nicky-crypto-button__cycle-item--outgoing,
+  .nicky-crypto-button__cycle-item--incoming {
+    transition: none;
+    animation: none;
+  }
+}
+
 .pix-result {
   margin-top: 20px;
   padding: 20px;
