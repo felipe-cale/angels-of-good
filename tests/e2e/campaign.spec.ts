@@ -379,3 +379,23 @@ test('supporters section after FAQ shows localized heading and clickable AI Viki
     );
   }
 });
+
+test('root detects Accept-Language when no locale cookie is set and still honors explicit cookie', async ({
+  request,
+}) => {
+  const cases: Array<{ headers: Record<string, string>; expected: string }> = [
+    { headers: { 'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8' }, expected: '/pt-BR' },
+    { headers: { 'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8' }, expected: '/es' },
+    { headers: { 'Accept-Language': 'fr-FR,fr;q=0.9' }, expected: '/en' },
+    {
+      headers: { 'Accept-Language': 'pt-BR,pt;q=0.9', Cookie: 'locale=en' },
+      expected: '/en',
+    },
+  ];
+
+  for (const c of cases) {
+    const res = await request.get('/', { maxRedirects: 0, headers: c.headers });
+    expect(res.status()).toBe(307);
+    expect(res.headers()['location']).toBe(c.expected);
+  }
+});
