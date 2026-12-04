@@ -77,6 +77,13 @@ test('brand assets and Instagram links are available', async ({ page, request })
   );
   await expect(headerSocial.nth(1)).toHaveAttribute('target', '_blank');
   expect((await headerSocial.nth(1).textContent())?.trim()).toBe('');
+  const igSvgBox = await headerSocial.nth(0).locator('svg').boundingBox();
+  const fbSvgBox = await headerSocial.nth(1).locator('svg').boundingBox();
+  expect(igSvgBox).not.toBeNull();
+  expect(fbSvgBox).not.toBeNull();
+  expect(Math.round(fbSvgBox!.width)).toBe(Math.round(igSvgBox!.width));
+  expect(Math.round(fbSvgBox!.height)).toBe(Math.round(igSvgBox!.height));
+  await expect(page.locator('footer a[href*="facebook.com"] svg')).toBeVisible();
   expect((await request.get('/favicon.ico')).status()).toBe(200);
   await expect(page.locator('iframe[src*="instagram.com"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

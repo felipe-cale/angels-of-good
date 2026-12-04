@@ -223,6 +223,15 @@ footer summary:focus-visible {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.header-social-link svg,
+.mobile-social-link svg,
+.social-links > a svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .head-right {
   display: flex;
   align-items: center;

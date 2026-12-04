@@ -922,7 +922,8 @@ export default function Campaign({
               <span>Instagram · Danuza Souza</span>
             </a>
             <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
-              {t.social} ↗
+              <FacebookIcon />
+              <span>{t.social} ↗</span>
             </a>
             <button type="button" onClick={share}>
               <Share2 size={16} aria-hidden="true" />
