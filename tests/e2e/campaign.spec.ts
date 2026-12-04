@@ -303,3 +303,44 @@ test('actions archive renders all 8 localized Instagram links in order without o
     );
   }
 });
+
+test('supporters section after FAQ shows localized heading and clickable AI Vikings and Nicky links', async ({
+  page,
+}) => {
+  const headings = {
+    '/pt-BR': 'Apoio',
+    '/en': 'Supported by',
+    '/es': 'Apoyo',
+  } as const;
+
+  for (const [route, heading] of Object.entries(headings)) {
+    await page.goto(route);
+    const section = page.locator('#faq + #supporters');
+    await expect(section).toBeVisible();
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(heading);
+
+    const rows = section.locator('.supporter-row');
+    await expect(rows).toHaveCount(2);
+
+    const aivikings = rows.nth(0);
+    await expect(aivikings).toHaveAttribute('href', 'https://aivikings.ai/');
+    await expect(aivikings).toHaveAttribute('target', '_blank');
+    await expect(aivikings).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(aivikings).toContainText('AI Vikings');
+
+    const nicky = rows.nth(1);
+    await expect(nicky).toHaveAttribute('href', 'https://nicky.me/');
+    await expect(nicky).toHaveAttribute('target', '_blank');
+    await expect(nicky).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(nicky).toContainText('Nicky');
+
+    const loaded = await section
+      .locator('img.supporter-logo')
+      .evaluateAll((imgs: HTMLImageElement[]) => imgs.every((img) => img.complete && img.naturalWidth > 0));
+    expect(loaded).toBe(true);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true
+    );
+  }
+});

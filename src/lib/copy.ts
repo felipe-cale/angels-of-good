@@ -130,6 +130,9 @@ export const copy = {
     a3: 'Nicky opens in a new tab for payment in cryptocurrency. Opening checkout does not confirm a donation.',
     q4: 'Can I give a different amount?',
     a4: 'Yes. You can enter an amount in USD between 1 and 1,000,000.',
+    supportersTitle: 'Supported by',
+    supportersBody:
+      'Our thanks to the partners who supported the creation and execution of this Christmas campaign.',
     footer: 'A community action group in the West Zone of Rio de Janeiro, Brazil.',
     social: 'Follow the project on Facebook',
     privacy: 'Privacy',
@@ -275,6 +278,9 @@ export const copy = {
     a3: 'Você pode doar direto via Pix (gerando QR Code e Pix Copia e Cola na hora) ou escolher a aba Cripto para pagar em criptomoedas pela Nicky em outra aba.',
     q4: 'Posso doar outro valor?',
     a4: 'Sim. Você pode escolher um dos botões ou informar outro valor entre R$ 1 e R$ 1.000.000.',
+    supportersTitle: 'Apoio',
+    supportersBody:
+      'Nosso agradecimento a quem apoiou a criação e a execução desta campanha de Natal.',
     footer: 'Um grupo de ação social na Zona Oeste do Rio de Janeiro, Brasil.',
     social: 'Acompanhe o projeto no Facebook',
     privacy: 'Privacidade',
@@ -419,6 +425,9 @@ export const copy = {
     a3: 'Nicky abre otra pestaña para pagar con criptomonedas. Abrir el pago no confirma una donación.',
     q4: '¿Puedo donar otro importe?',
     a4: 'Sí. Puedes introducir un importe en USD entre 1 y 1.000.000.',
+    supportersTitle: 'Apoyo',
+    supportersBody:
+      'Nuestro agradecimiento a quienes apoyaron la creación y ejecución de esta campaña de Navidad.',
     footer: 'Un grupo de acción social en la Zona Oeste de Río de Janeiro, Brasil.',
     social: 'Sigue el proyecto en Facebook',
     privacy: 'Privacidad',

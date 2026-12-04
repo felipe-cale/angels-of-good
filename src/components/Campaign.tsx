@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import {
   ArrowRight,
+  ArrowUpRight,
   Share2,
   Gift,
   Menu,
@@ -37,6 +38,27 @@ const ACTION_ARCHIVE_URLS = [
   'https://www.instagram.com/stories/highlights/18053847358954109/',
   'https://www.instagram.com/stories/highlights/18055915535540183/',
   INSTAGRAM_URL,
+] as const;
+
+const SUPPORTERS = [
+  {
+    name: 'AI Vikings',
+    domain: 'aivikings.ai',
+    href: 'https://aivikings.ai/',
+    logo: '/images/aivikings-logo.png',
+    width: 413,
+    height: 413,
+    logoClass: 'supporter-logo-mark',
+  },
+  {
+    name: 'Nicky',
+    domain: 'nicky.me',
+    href: 'https://nicky.me/',
+    logo: '/images/nicky-logo.svg',
+    width: 296,
+    height: 117,
+    logoClass: 'supporter-logo-wordmark',
+  },
 ] as const;
 
 export default function Campaign({
@@ -802,6 +824,44 @@ export default function Campaign({
                 <p>{a}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        <section id="supporters" className="supporters" aria-labelledby="supporters-heading">
+          <div className="wrap supporters-grid">
+            <div className="supporters-head">
+              <h2 id="supporters-heading">{t.supportersTitle}</h2>
+              <p className="supporters-body">{t.supportersBody}</p>
+            </div>
+
+            <ul className="supporters-list">
+              {SUPPORTERS.map((supporter) => (
+                <li key={supporter.name}>
+                  <a
+                    className="supporter-row"
+                    href={supporter.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="supporter-logo-slot">
+                      <Image
+                        className={`supporter-logo ${supporter.logoClass}`}
+                        src={supporter.logo}
+                        alt=""
+                        width={supporter.width}
+                        height={supporter.height}
+                        loading="eager"
+                      />
+                    </span>
+                    <span className="supporter-meta">
+                      <strong className="supporter-name">{supporter.name}</strong>
+                      <span className="supporter-domain">{supporter.domain}</span>
+                    </span>
+                    <ArrowUpRight className="supporter-arrow" size={18} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
