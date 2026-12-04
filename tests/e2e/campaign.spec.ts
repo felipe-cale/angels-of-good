@@ -63,6 +63,20 @@ test('language preference and amount survive navigation', async ({ page }) => {
 test('brand assets and Instagram links are available', async ({ page, request }) => {
   await page.goto('/en');
   await expect(page.locator('footer a[href*="instagram.com"]')).toBeVisible();
+  const isMobile = page.viewportSize()!.width <= 860;
+  const headerSocial = page.locator(
+    isMobile ? 'header .mobile-social-link' : 'header .header-social-link'
+  );
+  await expect(headerSocial).toHaveCount(2);
+  await expect(headerSocial.nth(0)).toHaveAttribute('href', /instagram\.com/);
+  await expect(headerSocial.nth(0)).toHaveAttribute('target', '_blank');
+  expect((await headerSocial.nth(0).textContent())?.trim()).toBe('');
+  await expect(headerSocial.nth(1)).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/projetocompartilharsorrisos/'
+  );
+  await expect(headerSocial.nth(1)).toHaveAttribute('target', '_blank');
+  expect((await headerSocial.nth(1).textContent())?.trim()).toBe('');
   expect((await request.get('/favicon.ico')).status()).toBe(200);
   await expect(page.locator('iframe[src*="instagram.com"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -326,7 +340,7 @@ test('supporters section after FAQ shows localized heading and clickable AI Viki
     await expect(aivikings).toHaveAttribute('href', 'https://aivikings.ai/');
     await expect(aivikings).toHaveAttribute('target', '_blank');
     await expect(aivikings).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(aivikings).toContainText('AI Vikings');
+    await expect(aivikings).toContainText('AiVikings.ai');
 
     const nicky = rows.nth(1);
     await expect(nicky).toHaveAttribute('href', 'https://nicky.me/');

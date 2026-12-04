@@ -21,6 +21,7 @@ import { checkoutUrl, parseAmount, presets } from '@/lib/donation';
 import { PIX_CONFIG, buildPixPayload, formatBrl } from '@/lib/pix';
 import { brandFor } from '@/lib/brand';
 import InstagramIcon from './InstagramIcon';
+import FacebookIcon from './FacebookIcon';
 import ChristmasSnowfall from './ChristmasSnowfall';
 import RioPostcardMap from './RioPostcardMap';
 import PixQrCode from './PixQrCode';
@@ -42,8 +43,8 @@ const ACTION_ARCHIVE_URLS = [
 
 const SUPPORTERS = [
   {
-    name: 'AI Vikings',
-    domain: 'aivikings.ai',
+    name: 'AiVikings.ai',
+    domain: '',
     href: 'https://aivikings.ai/',
     logo: '/images/aivikings-logo.png',
     width: 413,
@@ -234,26 +235,50 @@ export default function Campaign({
           <a href="#place">{t.navPlace}</a>
           <a href="#about">{t.navAbout}</a>
           <a href="#faq">{t.navFaq}</a>
-          <a
-            className="instagram-link"
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <InstagramIcon />
-            <span>Instagram</span>
-          </a>
+          <div className="header-social">
+            <a
+              className="header-social-link"
+              aria-label="Instagram · Danuza Souza"
+              title="Instagram"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon />
+            </a>
+            <a
+              className="header-social-link"
+              aria-label={t.trustVerifyFacebook}
+              title="Facebook"
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FacebookIcon />
+            </a>
+          </div>
         </nav>
 
         <div className="head-right">
           <a
-            className="mobile-instagram"
+            className="mobile-social-link"
             aria-label="Instagram · Danuza Souza"
+            title="Instagram"
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             <InstagramIcon />
+          </a>
+          <a
+            className="mobile-social-link"
+            aria-label={t.trustVerifyFacebook}
+            title="Facebook"
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FacebookIcon />
           </a>
 
           <LanguageSwitcher locale={locale} label={t.lang} />
@@ -855,7 +880,9 @@ export default function Campaign({
                     </span>
                     <span className="supporter-meta">
                       <strong className="supporter-name">{supporter.name}</strong>
-                      <span className="supporter-domain">{supporter.domain}</span>
+                      {supporter.domain && (
+                        <span className="supporter-domain">{supporter.domain}</span>
+                      )}
                     </span>
                     <ArrowUpRight className="supporter-arrow" size={18} aria-hidden="true" />
                   </a>
