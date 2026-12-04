@@ -155,12 +155,19 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
     .locator('img.nicky-crypto-button__mark')
     .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
   expect(markLoaded).toBe(true);
+  const nickyBtnBox = await nickyBtn.boundingBox();
+  expect(nickyBtnBox).not.toBeNull();
 
   await pixTab.click();
   await expect(pixTab).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.pix-qr-svg')).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Doar com Pix' }).click();
+  const pixBtn = page.getByRole('button', { name: 'Doar com Pix' });
+  const pixBtnBox = await pixBtn.boundingBox();
+  expect(pixBtnBox).not.toBeNull();
+  expect(Math.round(pixBtnBox!.height)).toBe(Math.round(nickyBtnBox!.height));
+
+  await pixBtn.click();
   await expect(page.locator('.pix-qr-svg')).toBeVisible();
   const qrColor = await page
     .locator('.pix-qr-svg')
