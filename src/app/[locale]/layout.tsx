@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { copy, type Locale } from '@/lib/copy';
 import { notFound } from 'next/navigation';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://angels-of-good.vercel.app').replace(
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.anjosdobem.sbs').replace(
   /\/+$/,
   ''
 );

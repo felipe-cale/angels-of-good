@@ -201,6 +201,10 @@ test('exposes Open Graph and Twitter card metadata with logo preview images unde
   await page.goto('/pt-BR');
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'pt_BR');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://www.anjosdobem.sbs/pt-BR'
+  );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     'content',
     /Anjos do Bem/
@@ -211,7 +215,7 @@ test('exposes Open Graph and Twitter card metadata with logo preview images unde
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://angels-of-good.vercel.app/images/og-logo-pt.jpg'
+    'https://www.anjosdobem.sbs/images/og-logo-pt.jpg'
   );
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '800');
   await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '800');
@@ -221,13 +225,13 @@ test('exposes Open Graph and Twitter card metadata with logo preview images unde
   );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
-    'https://angels-of-good.vercel.app/images/og-logo-pt.jpg'
+    'https://www.anjosdobem.sbs/images/og-logo-pt.jpg'
   );
 
   await page.goto('/en');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://angels-of-good.vercel.app/images/og-logo-en.jpg'
+    'https://www.anjosdobem.sbs/images/og-logo-en.jpg'
   );
 
   for (const path of ['/images/og-logo-pt.jpg', '/images/og-logo-en.jpg']) {
