@@ -25,6 +25,7 @@ import FacebookIcon from './FacebookIcon';
 import ChristmasSnowfall from './ChristmasSnowfall';
 import RioPostcardMap from './RioPostcardMap';
 import PixQrCode from './PixQrCode';
+import NickyCryptoButton from './NickyCryptoButton';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const INSTAGRAM_URL =
@@ -811,24 +812,14 @@ export default function Campaign({
                   </>
                 ) : (
                   <>
-                    <button
-                      type="button"
-                      className="nicky-crypto-button nicky-crypto-button--dark nicky-crypto-button--48 nicky-crypto-button--container"
-                      lang={locale}
-                      dir="ltr"
-                      onClick={go}
+                    <NickyCryptoButton
+                      locale={locale}
+                      label={t.continue}
+                      connectedAssetsPrefix={t.connectedAssetsLabel}
+                      receiverNick={recipient}
                       disabled={!available}
-                    >
-                      <Image
-                        className="nicky-crypto-button__mark"
-                        src="/images/nicky-n-mark.png"
-                        alt=""
-                        width={20}
-                        height={20}
-                        loading="eager"
-                      />
-                      <span className="nicky-crypto-button__label">{t.continue}</span>
-                    </button>
+                      onClick={go}
+                    />
 
                     <p className="checkout-reassurance">
                       <ShieldCheck size={15} aria-hidden="true" />

@@ -43,7 +43,7 @@ test('defaults to English and blocks checkout', async ({ page }) => {
   await expect(page).toHaveURL(/\/en/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Christmas');
   await expect(page.locator('#amount')).toHaveValue('10');
-  await expect(page.getByRole('button', { name: 'Pay with Nicky' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Donate with Nicky/ })).toBeDisabled();
 });
 
 test('language preference and amount survive navigation', async ({ page }) => {
@@ -147,12 +147,15 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   const pixTab = page.getByRole('tab', { name: 'Pix' });
   await expect(cryptoTab).toHaveAttribute('aria-selected', 'true');
   await expect(pixTab).toHaveAttribute('aria-selected', 'false');
-  const nickyBtn = page.getByRole('button', { name: 'Pagar com Nicky' });
+  const nickyBtn = page.getByRole('button', { name: /Doar com Nicky/ });
   await expect(nickyBtn).toBeDisabled();
+  await expect(nickyBtn).toHaveAttribute('lang', 'pt-BR');
+  await expect(nickyBtn).toHaveAttribute('data-receiver-nick', '0GFV1');
   await expect(nickyBtn).toHaveCSS('background-color', 'rgb(18, 18, 18)');
   await expect(nickyBtn).toHaveCSS('color', 'rgb(183, 255, 67)');
   const markLoaded = await nickyBtn
-    .locator('img.nicky-crypto-button__mark')
+    .locator('img')
+    .first()
     .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
   expect(markLoaded).toBe(true);
   const nickyBtnBox = await nickyBtn.boundingBox();
@@ -398,4 +401,51 @@ test('root detects Accept-Language when no locale cookie is set and still honors
     expect(res.status()).toBe(307);
     expect(res.headers()['location']).toBe(c.expected);
   }
+});
+
+test('Nicky crypto button localizes Donate action and cycles 0GFV1 connected assets respecting reduced motion', async ({
+  page,
+}) => {
+  await page.route(
+    'https://api-public.pay.nicky.me/api/public/Payment/get-payment-data*',
+    async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          userAssetConnections: [
+            { id: 'ETH.USDC', assetTicker: 'USDC', assetName: 'USD Coin' },
+            { id: 'MATIC.USDC', assetTicker: 'USDC', assetName: 'USD Coin (Polygon)' },
+            { id: 'ETH.USDT', assetTicker: 'USDT', assetName: 'Tether' },
+            { id: 'BSC.BNB', assetTicker: 'BNB', assetName: 'BNB' },
+            { id: 'ETH.ETH', assetTicker: 'ETH', assetName: 'Ether' },
+            { id: 'MATIC.POL', assetTicker: 'POL', assetName: 'Polygon' },
+          ],
+        }),
+      });
+    }
+  );
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/pt-BR');
+  const ptBtn = page.locator('button.nicky-crypto-button');
+  await expect(ptBtn).toHaveAttribute('lang', 'pt-BR');
+  await expect(ptBtn).toContainText('Doar com Nicky');
+  await expect(ptBtn.locator('.nicky-crypto-button__asset-slot')).toBeVisible();
+  await expect(ptBtn).toHaveAttribute(
+    'aria-label',
+    'Doar com Nicky. Ativos conectados: USD Coin, Tether, BNB, Ether, Polygon'
+  );
+  await expect(ptBtn.locator('.nicky-crypto-button__asset')).toHaveAttribute('src', /usdc\.svg/, {
+    timeout: 5000,
+  });
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es');
+  const esBtn = page.locator('button.nicky-crypto-button');
+  await expect(esBtn).toHaveAttribute('lang', 'es');
+  await expect(esBtn).toContainText('Donar con Nicky');
+  await expect(esBtn.locator('.nicky-crypto-button__asset-slot')).toBeVisible();
+  await expect(esBtn.locator('.nicky-crypto-button__cycle-mark')).toBeVisible();
+  await expect(esBtn.locator('.nicky-crypto-button__asset')).toHaveCount(0);
 });
