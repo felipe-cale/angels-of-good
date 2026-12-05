@@ -37,14 +37,14 @@ describe('Pix BR Code generation', () => {
   it('builds valid Bacen EMVCo static payload with CRC16-CCITT-FALSE', () => {
     const p20 = buildPixPayload(2000);
     expect(p20).toContain(`0014br.gov.bcb.pix0136${PIX_CONFIG.key}`);
-    expect(p20).toContain(`0234${PIX_CONFIG.message}`);
-    expect(p20).toContain('2696');
+    expect(p20).toContain(`0223${PIX_CONFIG.message}`);
+    expect(p20).toContain('2685');
     expect(p20).toContain('5303986');
     expect(p20).toContain('540520.00');
     expect(p20).toContain('5802BR');
     expect(p20).toContain('5912ANJOS DO BEM');
     expect(p20).toContain('6014RIO DE JANEIRO');
-    expect(p20).toContain('62070503***');
+    expect(p20).toContain('62230519ANJOSDOBEMNATAL2026');
 
     const body = p20.slice(0, -4);
     const crc = p20.slice(-4);

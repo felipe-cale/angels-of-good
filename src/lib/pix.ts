@@ -4,7 +4,8 @@ export const PIX_CONFIG = {
   accountHolder: 'Danuza de Souza Cardoso',
   merchantName: 'ANJOS DO BEM',
   merchantCity: 'RIO DE JANEIRO',
-  message: 'Natal Brinquedos Anjos do Bem 2026',
+  message: 'Natal Anjos do Bem 2026',
+  txid: 'ANJOSDOBEMNATAL2026',
 } as const;
 
 export function tlv(id: string, value: string): string {
@@ -52,7 +53,7 @@ export function buildPixPayload(cents: number): string {
     tlv('58', 'BR') +
     tlv('59', PIX_CONFIG.merchantName) +
     tlv('60', PIX_CONFIG.merchantCity) +
-    tlv('62', tlv('05', '***')) +
+    tlv('62', tlv('05', PIX_CONFIG.txid)) +
     '6304';
 
   return `${withoutCrc}${crc16CcittFalse(withoutCrc)}`;

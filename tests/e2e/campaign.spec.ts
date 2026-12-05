@@ -181,10 +181,10 @@ test('pt-BR defaults to Crypto tab and supports Pix QR/Copy-Paste while en/es st
   await expect(page.locator('.pix-recipient-sub')).toHaveText('Danuza de Souza Cardoso');
   await expect(page.locator('.pix-key-row')).toHaveCount(0);
   await expect(page.locator('.pix-code')).toContainText('c365d425-8dc2-45a1-9acf-e5b0c63b6e37');
-  await expect(page.locator('.pix-code')).toContainText('Natal Brinquedos Anjos do Bem 2026');
+  await expect(page.locator('.pix-code')).toContainText('Natal Anjos do Bem 2026');
   await expect(page.locator('.pix-code')).toContainText('ANJOS DO BEM');
   await expect(page.locator('.pix-code')).toContainText('540510.00');
-  await expect(page.locator('.pix-code')).toContainText('62070503***');
+  await expect(page.locator('.pix-code')).toContainText('62230519ANJOSDOBEMNATAL2026');
 
   const expected10 = (await page.locator('.pix-code').textContent())!.trim();
   for (const px of [160, 220, 300]) {
